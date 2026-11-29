@@ -75,11 +75,9 @@ El carrito y el checkout son maquetas de una experiencia de compra; no procesan 
 
 ## Diseño de referencia
 
-Figma — Diseño visual de la PEC 3: [PENDIENTE: añadir enlace de Figma].
+[Figma — Diseño visual de la PEC 3](https://www.figma.com/design/WqtKEZPokvGzIDdZXVrjK9/Ecommerce-Golden?node-id=29-312&t=PepXFpFISiLZwY2D-1)
 
 ## Diagrama de navegación
-## Diagrama de navegación
-
 ```mermaid
 flowchart TD
     A[Home]
