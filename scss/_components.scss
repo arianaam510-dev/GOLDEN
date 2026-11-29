@@ -1,0 +1,24 @@
+@use 'variables' as v;
+// BOTONES
+.campo-newsletter button {
+    background-color: v.$verde;
+    color: v.$blanco;
+    border: none;
+    border-radius: v.$radio-boton;
+    font-family: v.$fuente;
+    cursor: pointer;
+    transition: v.$transicion;
+    &:hover {
+        background-color: v.$beige;
+    }
+}
+// INPUTS
+.campo-newsletter input {
+    border-radius: v.$radio-input;
+    font-family: v.$fuente;
+}
+// COPYRIGHT
+.copyright {
+    background-color: v.$verde;
+    color: v.$blanco;
+}

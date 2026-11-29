@@ -14,6 +14,8 @@ Este proyecto corresponde a la PEC 4 de Diseño Web. El objetivo es trasladar el
 - Figma: diseño visual de referencia.
 - Visual Studio Code: edición del código.
 - Git y GitHub: control de versiones y entrega del proyecto.
+- Sass (SCSS): uso de variables, componentes y anidación de estilos.
+- Live Sass Compiler: compilación automática de SCSS a CSS.
 
 ## Páginas desarrolladas
 

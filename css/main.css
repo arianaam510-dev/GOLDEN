@@ -1,0 +1,20 @@
+.campo-newsletter button {
+  background-color: #405647;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50px;
+  font-family: "Manrope", sans-serif;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.campo-newsletter button:hover {
+  background-color: #948263;
+}
+.campo-newsletter input {
+  border-radius: 8px;
+  font-family: "Manrope", sans-serif;
+}
+.copyright {
+  background-color: #405647;
+  color: #FFFFFF;
+}
