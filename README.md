@@ -78,17 +78,42 @@ El carrito y el checkout son maquetas de una experiencia de compra; no procesan 
 Figma — Diseño visual de la PEC 3: [PENDIENTE: añadir enlace de Figma].
 
 ## Diagrama de navegación
+## Diagrama de navegación
 
 ```mermaid
-graph TD
-    A[Home] --> B[Tienda]
-    B --> C[Producto]
-    C --> D[Carrito]
-    D --> E[Checkout]
-    C --> B
+flowchart TD
+    A[Home]
+    B[Tienda]
+    C[Producto]
+    D[Carrito]
+    E[Checkout]
+
+    A <--> B
+    B <--> C
+    C --> D
+    D <--> E
     D --> B
-    E --> D
-    B --> A
+
+    H[Header]
+    F[Footer]
+
+    H -.-> A
+    H -.-> B
+    H -.-> C
+    H -.-> D
+    H -.-> E
+
+    F -.-> A
+    F -.-> B
+    F -.-> C
+    F -.-> D
+    F -.-> E
+
+    classDef pagina fill:#E2E5DA,stroke:#405647,color:#242218
+    classDef componente fill:#405647,stroke:#405647,color:#FFFFFF
+
+    class A,B,C,D,E pagina
+    class H,F componente
 ```
 
 El diagrama representa el recorrido principal de compra. El menú compartido permite regresar al Home, a la tienda o al carrito desde las distintas páginas.
