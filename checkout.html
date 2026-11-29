@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden - Checkout</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+ <!-- HEADER -->
+    <header>
+        <div class="barra-verde"></div>
+        <nav class="navegacion">
+            <div class="logo">
+                <a href="Index.html">
+                    <img src="img/Logo golden.png" alt="Golden">
+                </a>
+            </div>
+            <div class="menu">
+                <a href="Index.html">Home</a>
+                <a href="tienda.html">Tienda</a>
+                <a href="nosotros.html">Sobre nosotros</a>
+            </div>
+            <div class="buscador">
+                <input type="search" placeholder="Buscar" aria-label="Buscar">
+            </div>
+            <div class="iconos">
+                <img src="img/Favorites Icon.svg" alt="Favoritos">
+                <a href="carrito.html">
+                    <img src="img/bolsa.svg" alt="Carrito">
+                </a>
+                <span>2</span>
+            </div>
+        </nav>
+    </header>
+    <!-- CHECKOUT -->
+    <main class="checkout">
+        <section class="datos-envio">
+            <p class="pasos">
+                <strong aria-current="step">Dirección</strong>
+                <span>— Envío — Pago</span>
+            </p>
+            <h1>Finaliza tu compra.</h1>
+            <h2>Información de envío</h2>
+            <form class="formulario-envio" onsubmit="return false;">
+                <div class="fila">
+                    <label>
+                        Nombre
+                        <input type="text" name="nombre" required>
+                    </label>
+                    <label>
+                        Apellidos
+                        <input type="text" name="apellidos" required>
+                    </label>
+                </div>
+                <label>
+                    Dirección
+                    <input type="text" name="direccion" required>
+                </label>
+                <label>
+                    Apartamento, casa, etc. (opcional)
+                    <input type="text" name="apartamento">
+                </label>
+                <label>
+                    Ciudad
+                    <input type="text" name="ciudad" required>
+                </label>
+
+                <div class="fila">
+
+                    <label>
+                        País
+                        <select name="pais">
+                            <option>España</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Código postal
+                        <input type="text" name="codigo-postal" required>
+                    </label>
+                </div>
+                <label>
+                    Correo electrónico
+                    <input type="email" name="correo" required>
+                </label>
+                <label class="guardar">
+                    <input type="checkbox" name="guardar">
+                    Guardar información
+                </label>
+<!-- PEC 5: Continuar al envío -->
+                <button type="submit" class="boton-envio">
+                    Continuar al envío
+                </button>
+
+            </form>
+            <a href="carrito.html" class="volver-carrito">
+                Volver al carrito
+            </a>
+        </section>
+ <!-- RESUMEN DEL PEDIDO -->
+        <aside class="resumen-pedido">
+            <h2>Resumen del pedido</h2>
+            <article class="producto-resumen">
+                <img src="img/producto-anua.jpg" alt="Limpiador Anua">
+                <div>
+                    <p>Anua</p>
+                    <h3>Espuma Limpiadora Heartleaf Quercetinol Pore</h3>
+                    <p>150 ml · Cantidad: 1</p>
+                    <strong>19 €</strong>
+                </div>
+            </article>
+            <article class="producto-resumen">
+                <img src="img/Beauty of Joseon - Relief Sun- Rice +  Niacinamide.jpg" alt="Protector solar Beauty of Joseon">
+                <div>
+                    <p>Beauty of Joseon</p>
+                    <h3>Relief Sun: Rice + Niacinamide</h3>
+                    <p>50 ml · Cantidad: 1</p>
+                    <strong>15 €</strong>
+                </div>
+            </article>
+            <dl class="costes">
+                <dt>Subtotal</dt>
+                <dd>34 €</dd>
+                <dt>Descuento</dt>
+                <dd>0 €</dd>
+                <dt>Envío</dt>
+                <dd>Por calcular</dd>
+            </dl>
+            <p class="total-pedido">
+                <strong>Total</strong>
+                <strong>34 €</strong>
+            </p>
+        </aside>
+    </main>
+</body>
+</html>

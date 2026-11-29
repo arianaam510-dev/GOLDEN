@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+   <header>
+    <p class="barra-verde" style="color: white;">
+        Envío gratuito en pedidos desde 20 €
+    </p>
+    <nav class="navegacion">
+        <a href="Index.html" class="logo">
+            <img src="img/Logo golden.png" alt="Golden">
+        </a>
+        <div class="menu">
+            <a href="Index.html">Home</a>
+            <a href="tienda.html">Tienda</a>
+            <a href="nosotros.html">Sobre nosotros</a>
+        </div>
+        <div class="buscador">
+            <img src="img/Search.svg" alt="">
+            <input type="search" placeholder="Buscar" aria-label="Buscar">
+        </div>
+        <div class="iconos">
+            <img src="img/Favorites Icon.svg" alt="Favoritos">
+            <a href="carrito.html">
+                <img src="img/bolsa.svg" alt="Carrito">
+            </a>
+            <span>2</span>
+        </div>
+    </nav>
+</header>
+    <main>
+        <!-- SECTION 1: BANNER -->
+       <section class="banner">
+    <img src="img/banner principal.jpg" alt="Cuidado facial coreano">
+    <div class="contenido">
+        <span class="etiqueta-banner">
+            THE GOLDEN RITUAL
+        </span>
+        <h1>Tu piel,<br>tu momento.</h1>
+        <p>
+            Descubre el cuidado coreano para una
+            piel sana, equilibrada y luminosa.
+        </p>
+        <a href="tienda.html" class="boton-banner">
+            Explorar tienda →
+        </a>
+    </div>
+    <!-- PEC 5: Slider interactivo -->
+    <div class="indicadores">
+        <span class="circulo activo"></span>
+        <span class="circulo"></span>
+        <span class="circulo"></span>
+    </div>
+    <button class="flecha izquierda" type="button" aria-label="Anterior">‹</button>
+    <button class="flecha derecha" type="button" aria-label="Siguiente">›</button>
+</section>
+<!-- SECTION 2: CATEGORÍAS -->
+<section class="categorias">
+    <h2>Lo esencial para tu piel.</h2>
+    <p>El cuidado diario, a tu manera.</p>
+    <div class="contenedor-categorias">
+        <a href="tienda.html" class="tarjeta-categoria">
+            <div class="foto-categoria">
+                <img src="img/categoria-limpiadores.jpg" alt="Limpiadores">
+                <span>Explorar</span>
+            </div>
+            <h3>Limpiadores</h3>
+        </a>
+        <a href="tienda.html" class="tarjeta-categoria">
+            <div class="foto-categoria">
+                <img src="img/categoria-serums.jpg" alt="Sérums">
+                <span>Explorar</span>
+            </div>
+            <h3>Sérums</h3>
+        </a>
+        <a href="tienda.html" class="tarjeta-categoria">
+            <div class="foto-categoria">
+                <img src="img/categoria-protector.jpg" alt="Protección solar">
+                <span>Explorar</span>
+            </div>
+            <h3>Protección solar</h3>
+        </a>
+    </div>
+    <a href="tienda.html" class="boton-ver-todos">
+        Explorar todos los productos
+    </a>
+    <!-- PEC 5: Filtrado por categorías -->
+</section>
+<!-- PRODUCTOS DESTACADOS -->
+<section class="productos-destacados">
+    <div class="cabecera-productos">
+        <div>
+            <h2>Favoritos del mes.</h2>
+            <p>Nuestra selección de cosmética coreana.</p>
+        </div>
+        <a href="tienda.html" class="boton-ver-todos">
+            Ver todos
+        </a>
+    </div>
+    <div class="contenedor-productos">
+        <article class="tarjeta-producto">
+             <img src="img/Anua 1.png" alt="Anua">
+            <div class="info-producto">
+                <div class="marca-precio">
+                    <h3>Anua</h3>
+                    <span>22 €</span>
+                </div>
+                <p>Heartleaf 77% Soothing Toner</p>
+            </div>
+        </article>
+        <article class="tarjeta-producto">
+            <img src="img/Torriden 2.jpg" alt="Torriden">
+            <div class="info-producto">
+                <div class="marca-precio">
+                    <h3>Torriden</h3>
+                    <span>26 €</span>
+                </div>
+                <p>Dive-In Serum</p>
+            </div>
+        </article>
+        <article class="tarjeta-producto">
+            <img src="img/Laneige 3.jpg" alt="Laneige">
+            <div class="info-producto">
+                <div class="marca-precio">
+                    <h3>Laneige</h3>
+                    <span>28 €</span>
+                </div>
+                <p>Cica Sleeping Mask</p>
+            </div>
+        </article>
+    </div>
+</section>
+<footer>
+        <section class="newsletter"> 
+            <h2>Suscríbete a nuestro<br>newsletter</h2>
+            <form>
+                <label for="correo">
+                    Recibe novedades, lanzamientos y promociones exclusivas
+                </label>
+                <div class="campo-newsletter">
+                    <input type="email" id="correo" name="correo"
+                        placeholder="Correo electrónico" required>
+                    <button type="submit">Suscribirme</button>
+                </div>
+            </form>
+        </section>
+    </footer>
+</body>
+</html>

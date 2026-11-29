@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden - Producto</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/producto.css">
+</head>
+<body>
+    <header>
+        <div class="barra-verde"></div>
+        <nav class="navegacion">
+            <a href="Index.html" class="logo">
+                <img src="img/Logo golden.png" alt="Golden">
+            </a>
+            <div class="menu">
+                <a href="Index.html">Home</a>
+                <a href="tienda.html">Tienda</a>
+                <a href="nosotros.html">Sobre nosotros</a>
+            </div>
+            <div class="buscador">
+                <input type="search" placeholder="Buscar" aria-label="Buscar">
+            </div>
+            <div class="iconos">
+                <img src="img/Favorites Icon.svg" alt="Favoritos">
+                <a href="carrito.html">
+                    <img src="img/bolsa.svg" alt="Carrito">
+                </a>
+                <span>3</span>
+            </div>
+        </nav>
+    </header>
+<!-- PRODUCTO -->
+    <main class="pagina-producto">
+        <nav class="ruta-producto" aria-label="Ruta de navegación">
+            <a href="tienda.html">Tienda</a> / Limpiadores / Anua
+        </nav>
+        <article class="ficha-producto">
+            <!-- GALERÍA -->
+            <div class="galeria">
+                <div class="miniaturas">
+                    <button type="button" aria-pressed="true">
+                        <img src="img/producto-anua.jpg" alt="Limpiador Anua">
+                    </button>
+                    <button type="button" aria-pressed="false">
+                        <img src="img/aplicacion.jpg" alt="Aplicación del producto">
+                    </button>
+                    <button type="button" aria-pressed="false">
+                        <img src="img/textura.jpg" alt="Textura del producto">
+                    </button>
+                    <button type="button" aria-pressed="false">
+                        <img src="img/montaje.jpg" alt="Detalle del producto">
+                    </button>
+                </div>
+                <figure class="imagen-principal">
+                    <img id="foto-principal" src="img/producto-anua.jpg" alt="Limpiador Anua">
+                </figure>
+            </div>
+ <!-- INFORMACIÓN -->
+            <section class="detalle-producto">
+                <header class="cabecera-detalle">
+                    <p class="marca-producto">Anua</p>
+                    <div class="acciones">
+                        <button type="button" aria-label="Favoritos">
+                            <img src="img/Favorites Icon.svg" alt="">
+                        </button>
+                        <button type="button" aria-label="Compartir">↗</button>
+                    </div>
+                </header>
+                <h1>Espuma Limpiadora Heartleaf Quercetinol Pore</h1>
+                <p class="precio-producto">19 €</p>
+                <p class="descripcion-producto">
+                    Una espuma limpiadora formulada con extracto
+                    de heartleaf y BHA que purifica los poros
+                    respetando el equilibrio de hidratación de la piel.
+                </p>
+                <p class="caracteristicas">
+                    <span>Heartleaf</span>
+                    <span>BHA</span>
+                    <span>150 ml</span>
+                </p>
+                <!-- PEC 5: SELECTOR DE CANTIDAD -->
+                <div class="opciones">
+                    <p>Cantidad</p>
+                    <div class="cantidad">
+                        <button type="button" aria-label="Disminuir cantidad">−</button>
+                        <span>1</span>
+                        <button type="button" aria-label="Aumentar cantidad">+</button>
+                    </div>
+                </div>
+                <a href="carrito.html" class="boton-carro">
+                    Añadir al carro — 19 €
+                </a>
+                <!-- ACORDEONES -->
+                <details>
+                    <summary>Beneficios</summary>
+                    <p>Ayuda a eliminar las impurezas y el exceso de sebo.</p>
+                </details>
+                <details>
+                    <summary>Modo de uso</summary>
+                    <p>Aplicar sobre el rostro húmedo, masajear suavemente y aclarar con agua.</p>
+                </details>
+                <details>
+                    <summary>Ingredientes destacados</summary>
+                    <p>Extracto de heartleaf y BHA.</p>
+                </details>
+            </section>
+        </article>
+    </main>
+    <!-- FOOTER -->
+        </section>
+    <footer>
+    <section class="newsletter">
+        <h2>Suscríbete a nuestro<br>newsletter.</h2>
+        <form onsubmit="return false;">
+            <label for="correo">
+                Recibe novedades, lanzamientos y promociones exclusivas.
+            </label>
+            <div class="campo-newsletter">
+                <input type="email" id="correo" name="correo"
+                    placeholder="Correo electrónico" required>
+                <button type="submit">Suscribirme</button>
+            </div>
+        </form>
+    </section>
+    <p class="copyright">
+        © 2026 GOLDEN. Todos los derechos reservados.
+    </p>
+</footer>
+    <!-- JAVASCRIPT: GALERÍA INTERACTIVA -->
+    <script>
+        const miniaturas = document.querySelectorAll('.miniaturas button');
+        const principal = document.querySelector('#foto-principal');
+        miniaturas.forEach(function(boton) {
+            boton.addEventListener('click', function() {
+                const imagen = boton.querySelector('img');
+                principal.src = imagen.src;
+                principal.alt = imagen.alt;
+                miniaturas.forEach(function(elemento) {
+                    elemento.setAttribute('aria-pressed', 'false');
+                });
+                boton.setAttribute('aria-pressed', 'true');
+            });
+        });
+    </script>
+</body>
+</html>

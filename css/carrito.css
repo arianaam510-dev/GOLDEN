@@ -1,0 +1,194 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: #F8F5ED;
+    font-family: 'Manrope', sans-serif;
+}
+/* CONTENEDOR PRINCIPAL */
+.carrito {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 50px;
+    padding: 50px 10% 80px;
+    align-items: start;
+}
+.carrito h1 {
+    font-size: 32px;
+    color: #405647;
+}
+.subtitulo {
+    color: #666666;
+    margin: 10px 0 20px;
+}
+/* PRODUCTOS */
+.producto-carrito {
+    display: flex;
+    gap: 20px;
+    padding: 25px 0;
+    border-bottom: 1px solid #BDBDBD;
+}
+.producto-carrito img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    background-color: white;
+}
+.datos-producto {
+    flex: 1;
+}
+.datos-producto h3 {
+    font-size: 15px;
+    margin: 5px 0;
+}
+.datos-producto p {
+    font-size: 13px;
+    color: #666666;
+}
+.datos-producto strong {
+    display: block;
+    font-size: 20px;
+    margin-top: 10px;
+}
+/* CONTROLES */
+.controles {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.cantidad {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #405647;
+    border-radius: 50px;
+    padding: 10px 15px;
+}
+.cantidad button,
+.quitar {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+.quitar,
+.seguir-comprando {
+    color: #405647;
+    text-decoration: underline;
+    font-size: 13px;
+}
+.seguir-comprando {
+    display: inline-block;
+    margin-top: 25px;
+}
+/* RESUMEN DEL PEDIDO */
+.orden {
+    background-color: #E2E5DA;
+    padding: 25px;
+}
+.orden h2 {
+    font-size: 22px;
+    color: #405647;
+    margin-bottom: 25px;
+}
+.orden input {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border-radius: 8px;
+    border: 1px solid #999999;
+    font-family: inherit;
+}
+.resumen {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+    margin: 25px 0;
+    font-size: 14px;
+}
+.resumen dd {
+    text-align: right;
+}
+.total {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #405647;
+    padding: 20px 0;
+}
+/* BOTÓN DE PAGO */
+.boton-pago {
+    display: block;
+    background-color: #405647;
+    color: white;
+    padding: 15px;
+    border-radius: 50px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.3s;
+}
+.boton-pago:hover {
+    background-color: #948263;
+}
+/* RESUMEN DE PRECIOS */
+.fila-orden {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+.total {
+    border-top: 1px solid #555;
+    padding-top: 15px;
+}
+/* BOTÓN CONTINUAR EL PAGO */
+.boton-pago {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    background: #948263;
+    color: white;
+    border-radius: 50px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+/* SECTION 4: NEWSLETTER */
+.newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 5%;
+    padding: 70px 5%;
+    border-top: 1px solid #999;
+}
+.newsletter h2 {
+    font-size: 28px;
+    font-weight: 500;
+}
+.newsletter form {
+    width: 55%;
+}
+.newsletter label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+.newsletter input,
+.newsletter button {
+    padding: 12px;
+}
+.newsletter input {
+    border: 1px solid #999;
+    background: transparent;
+}
+.newsletter button {
+    background: #405647;
+    color: white;
+    border: 0;
+}
