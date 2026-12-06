@@ -1,0 +1,206 @@
+// MENÚ HAMBURGUESA
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: #405647;
+    cursor: pointer;
+}
+
+// VERSIÓN MÓVIL
+
+@media (max-width: 767px) {
+
+    .navegacion {
+        height: auto;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: -1;
+    }
+
+    .navegacion .menu {
+        width: 100%;
+        flex-direction: column;
+        order: 4;
+        gap: 15px;
+    }
+
+    .navegacion.menu-listo .menu {
+        display: none;
+    }
+
+    .navegacion.menu-listo .menu.is-open {
+        display: flex;
+    }
+
+    .navegacion .buscador {
+        width: 100%;
+        order: 5;
+    }
+}
+// BANNER RESPONSIVE
+
+@media (max-width: 767px) {
+
+    .banner {
+        height: auto;
+        padding-bottom: 80px;
+    }
+    .banner > img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: right center;
+    }
+    .banner .contenido {
+        position: static;
+        transform: none;
+        width: 100%;
+        padding: 24px 5%;
+    }
+    .contenido h1 {
+        font-size: 32px;
+        letter-spacing: -1px;
+        margin: 15px 0;
+    }
+    .contenido p {
+        width: 100%;
+        max-width: 100%;
+        font-size: 14px;
+    }
+    .etiqueta-banner {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+    .boton-banner {
+        margin-top: 20px;
+        padding: 12px 20px;
+    }
+    .indicadores {
+        left: 5%;
+        bottom: 38px;
+    }
+    .flecha {
+        width: 44px;
+        height: 44px;
+        bottom: 20px;
+    }
+    .izquierda {
+        right: 76px;
+    }
+    .derecha {
+        right: 20px;
+    }
+}
+// CATEGORÍAS RESPONSIVE
+
+@media (max-width: 767px) {
+
+    .categorias {
+        padding: 40px 5%;
+    }
+    .categorias h2 {
+        font-size: 24px;
+    }
+    .contenedor-categorias {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+    .tarjeta-categoria img {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+}
+// PRODUCTOS DESTACADOS RESPONSIVE
+
+@media (max-width: 767px) {
+
+    .productos-destacados {
+        padding: 40px 5%;
+    }
+    .cabecera-productos {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .cabecera-productos h2 {
+        font-size: 24px;
+    }
+    .boton-ver-todos {
+        white-space: nowrap;
+        padding: 10px 20px;
+    }
+    .contenedor-productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .tarjeta-producto {
+        min-width: 0;
+    }
+    .foto-producto img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+    }
+    .info-producto {
+        padding: 12px;
+    }
+    .marca-precio {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .marca-precio h3,
+    .marca-precio span {
+        font-size: 12px;
+    }
+    .marca-precio span {
+        white-space: nowrap;
+    }
+    .info-producto p {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+}
+// NEWSLETTER Y FOOTER RESPONSIVE
+
+@media (max-width: 767px) {
+
+    .newsletter {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 5%;
+        gap: 20px;
+    }
+    .newsletter h2 {
+        font-size: 24px;
+    }
+    .newsletter form {
+        width: 100%;
+        min-width: 0;
+    }
+    .campo-newsletter {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .campo-newsletter input,
+    .campo-newsletter button {
+        width: 100%;
+    }
+    .copyright {
+        font-size: 12px;
+        padding: 20px 5%;
+        text-align: center;
+        line-height: 1.5;
+    }
+}

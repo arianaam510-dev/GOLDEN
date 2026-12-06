@@ -82,6 +82,11 @@ body {
     object-fit: contain;
 }
 /* Contenido del banner */
+.banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
 .contenido {
     position: absolute;
     top: 50%;
