@@ -22,3 +22,8 @@
     background-color: v.$verde;
     color: v.$blanco;
 }
+// PRODUCTOS FILTRADOS
+
+.producto[hidden] {
+    display: none;
+}

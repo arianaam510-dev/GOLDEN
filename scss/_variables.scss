@@ -12,3 +12,15 @@ $radio-input: 8px;
 $radio-boton: 50px;
 // TRANSICIONES
 $transicion: 0.3s;
+
+// CUSTOM PROPERTIES
+
+:root {
+    --color-primario: #{$verde};
+    --color-secundario: #{$verde-claro};
+    --color-fondo: #{$crema};
+    --color-texto: #{$negro};
+    --color-beige: #{$beige};
+    --color-blanco: #{$blanco};
+    --color-texto-secundario: #666666;
+}

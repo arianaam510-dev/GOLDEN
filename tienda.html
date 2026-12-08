@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/tienda.css">
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/interacciones.js" defer></script>
+    
 </head>
 <body>
   <header>
@@ -40,53 +42,74 @@
         <p>Descubre lo mejor del skincare coreano
             para una piel hidratada, sana y luminosa.</p>
             <div class="catalogo">
-    <aside class="filtros">
-    <h2>Filtros</h2>
-    <h3>Categoría</h3>
-    <label><input type="checkbox"> Limpiadores</label>
-    <label><input type="checkbox"> Serums</label>
-    <label><input type="checkbox"> Protector solar</label>
-    <label><input type="checkbox"> Tónicos</label>
-    <label><input type="checkbox"> Hidratantes</label>
-    <label><input type="checkbox"> Mascarillas</label>
-    <h3>Marcas</h3>
-    <label><input type="checkbox"> COSRX</label>
-    <label><input type="checkbox"> Beauty of Joseon</label>
-    <label><input type="checkbox"> Anua</label>
-    <label><input type="checkbox"> Skin 1004</label>
+    <button class="boton-filtros" type="button"
+        aria-expanded="false"
+        aria-controls="panel-filtros">
+        Filtrar productos
+    </button>
+
+    <aside class="filtros" id="panel-filtros">
+        <h2>Filtros</h2>
+        <h3>Categoría</h3>
+
+   <label><input type="checkbox" name="categoria" value="limpiadores"> Limpiadores</label>
+   <label><input type="checkbox" name="categoria" value="serums"> Sérums</label>
+   <label><input type="checkbox" name="categoria" value="solar"> Protector solar</label>
+   <label><input type="checkbox" name="categoria" value="tonicos"> Tónicos</label>
+   <label><input type="checkbox" name="categoria" value="hidratantes"> Hidratantes</label>
+   <label><input type="checkbox" name="categoria" value="mascarillas"> Mascarillas</label>
+
+<h3>Marcas</h3>
+
+   <label><input type="checkbox" name="marca" value="cosrx"> COSRX</label>
+   <label><input type="checkbox" name="marca" value="beauty-of-joseon"> Beauty of Joseon</label>
+   <label><input type="checkbox" name="marca" value="anua"> Anua</label>
+   <label><input type="checkbox" name="marca" value="skin1004"> Skin 1004</label>
 </aside>
 
     <div class="productos">
 
-    <article class="producto">
+   <article class="producto"
+    data-categoria="limpiadores"
+    data-marca="cosrx">
         <img src="img/producto-cosrx.jpg" alt="Limpiador COSRX">
         <h3>COSRX - Gel Limpiador Low pH Good Morning</h3>
         <p>12 €</p>
     </article>
 
-    <article class="producto">
+    <article class="producto"
+    data-categoria="limpiadores"
+    data-marca="skin1004">
         <img src="img/producto-skin1004.jpg" alt="Limpiador SKIN1004">
         <h3>SKIN1004 - Espuma Limpiadora Madagascar</h3>
         <p>10 €</p>
     </article>
-   <article class="producto">
+   <article class="producto"
+    data-categoria="limpiadores"
+    data-marca="anua">
     <a href="producto.html">
         <img src="img/producto-anua.jpg" alt="Anua">
         <h3>Anua - Espuma Limpiadora Heartleaf Quercetinol Pore</h3>
         <p>19 €</p>
     </a>
 </article>
-    <article class="producto">
+    <article class="producto"
+    data-categoria="limpiadores"
+    data-marca="althea">
         <img src="img/producto-althea.jpg" alt="Limpiador Dr. Althea">
         <h3>Dr. Althea - 345 Relief Daily Gel Cleanser</h3>
         <p>14 €</p>
     </article>
-    <article class="producto">
+    <article class="producto"
+    data-categoria="limpiadores"
+    data-marca="cosrx">
         <img src="img/producto-salicylic.jpg" alt="Limpiador COSRX">
         <h3>COSRX - Limpiador facial Salicylic Acid Daily Gentle</h3>
         <p>12 €</p>
     </article>
-    <article class="producto">
+    <article class="producto"
+    data-categoria="limpiadores"
+    data-marca="mixsoon">
         <img src="img/producto-mixsoon.jpg" alt="Limpiador mixsoon">
         <h3>mixsoon - Espuma Limpiadora Centella</h3>
         <p>11 €</p>

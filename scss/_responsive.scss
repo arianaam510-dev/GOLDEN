@@ -101,6 +101,18 @@
         right: 20px;
     }
 }
+// SLIDER 2 EN ESCRITORIO
+
+@media (min-width: 768px) {
+    .banner > img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 7;
+        object-fit: cover;
+        object-position: center;
+    }
+}
 // CATEGORÍAS RESPONSIVE
 
 @media (max-width: 767px) {
@@ -202,5 +214,103 @@
         padding: 20px 5%;
         text-align: center;
         line-height: 1.5;
+    }
+}
+// TIENDA RESPONSIVE
+
+@media (max-width: 767px) {
+
+    .tienda {
+        padding: 30px 5%;
+    }
+    .tienda h1 {
+        font-size: 26px;
+    }
+    .tienda p {
+        font-size: 14px;
+    }
+    .tienda .catalogo {
+        flex-direction: column;
+        gap: 25px;
+        margin-top: 30px;
+    }
+    .catalogo .filtros {
+        width: 100%;
+        min-width: 0;
+    }
+    .filtros label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    .filtros input {
+        flex-shrink: 0;
+    }
+    .catalogo .productos {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+    }
+    .producto {
+        min-width: 0;
+    }
+    .producto img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+    .producto h3 {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+}
+// FILTROS DESPLEGABLES
+
+.boton-filtros {
+    display: none;
+}
+
+@media (max-width: 767px) {
+
+    .catalogo.filtros-listos .boton-filtros {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        border: 1px solid currentColor;
+        border-radius: 8px;
+        background: transparent;
+        font-family: inherit;
+        color: inherit;
+        cursor: pointer;
+    }
+    .catalogo.filtros-listos .filtros {
+        display: none;
+    }
+    .catalogo.filtros-listos .filtros.is-open {
+        display: block;
+    }
+}
+// COMPOSICIÓN DEL BANNER 2
+
+@media (min-width: 768px) {
+
+    .banner[data-slide="1"] .contenido {
+        top: 10%;
+        left: 10%;
+        transform: none;
+        width: 40%;
+    }
+
+    .banner[data-slide="1"] h1 {
+        font-size: clamp(24px, 3vw, 44px);
+        margin: 10px 0;
+    }
+
+    .banner[data-slide="1"] .boton-banner {
+        margin-top: 12px;
+        padding: 10px 24px;
     }
 }
