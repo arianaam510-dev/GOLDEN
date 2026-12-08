@@ -314,3 +314,71 @@
         padding: 10px 24px;
     }
 }
+
+// PRODUCTO RESPONSIVE
+
+@media (max-width: 767px) {
+
+    .pagina-producto {
+        padding: 25px 5%;
+    }
+    .ficha-producto {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+    .galeria {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+        min-width: 0;
+    }
+    .imagen-principal {
+        order: -1;
+        width: 100%;
+        margin: 0;
+    }
+    .imagen-principal img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+    }
+    .galeria .miniaturas {
+        flex-direction: row;
+        gap: 8px;
+        width: 100%;
+    }
+    .miniaturas button {
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+    }
+    .miniaturas img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+    .detalle-producto {
+        min-width: 0;
+    }
+    .detalle-producto h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+    .precio-producto {
+        font-size: 24px;
+    }
+    .descripcion-producto {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .caracteristicas {
+        flex-wrap: wrap;
+    }
+    .boton-carro {
+        font-size: 16px;
+    }
+}

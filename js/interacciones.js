@@ -121,6 +121,8 @@ if (etiquetaBanner && tituloBanner && descripcionBanner) {
 
 // FILTRADO DE PRODUCTOS
 
+// FILTRADO DE PRODUCTOS
+
 const casillas = document.querySelectorAll(".filtros input");
 const productos = document.querySelectorAll(".productos .producto");
 
@@ -151,3 +153,27 @@ function filtrarProductos() {
 casillas.forEach(casilla => {
     casilla.addEventListener("change", filtrarProductos);
 });
+
+// GALERÍA INTERACTIVA DE PRODUCTO
+
+const miniaturas = document.querySelectorAll(".miniaturas button");
+const principal = document.querySelector("#foto-principal");
+
+if (principal && miniaturas.length > 0) {
+
+    miniaturas.forEach(boton => {
+        boton.addEventListener("click", () => {
+
+            const imagen = boton.querySelector("img");
+
+            principal.src = imagen.src;
+            principal.alt = imagen.alt;
+
+            miniaturas.forEach(elemento => {
+                elemento.setAttribute("aria-pressed", "false");
+            });
+
+            boton.setAttribute("aria-pressed", "true");
+        });
+    });
+}

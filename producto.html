@@ -7,31 +7,46 @@
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/producto.css">
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/interacciones.js" defer></script>
+    <script src="js/lightbox.js" defer></script>
+    <script src="js/cantidad.js" defer></script>
+    <script src="js/acordeones.js" defer></script>
 </head>
 <body>
     <header>
-        <div class="barra-verde"></div>
-        <nav class="navegacion">
-            <a href="Index.html" class="logo">
-                <img src="img/Logo golden.png" alt="Golden">
+    <p class="barra-verde">
+        Envío gratuito en pedidos desde 20 €
+    </p>
+
+    <nav class="navegacion">
+        <a href="Index.html" class="logo">
+            <img src="img/Logo golden.png" alt="Golden">
+        </a>
+
+        <button class="menu-toggle" type="button"
+            aria-expanded="false"
+            aria-controls="menu-principal"
+            aria-label="Menú">☰</button>
+
+        <div class="menu" id="menu-principal">
+            <a href="Index.html">Home</a>
+            <a href="tienda.html">Tienda</a>
+        </div>
+
+        <div class="buscador">
+            <img src="img/Search.svg" alt="">
+            <input type="search" placeholder="Buscar" aria-label="Buscar">
+        </div>
+
+        <div class="iconos">
+            <img src="img/Favorites Icon.svg" alt="Favoritos">
+            <a href="carrito.html">
+                <img src="img/bolsa.svg" alt="Carrito">
             </a>
-            <div class="menu">
-                <a href="Index.html">Home</a>
-                <a href="tienda.html">Tienda</a>
-                <a href="nosotros.html">Sobre nosotros</a>
-            </div>
-            <div class="buscador">
-                <input type="search" placeholder="Buscar" aria-label="Buscar">
-            </div>
-            <div class="iconos">
-                <img src="img/Favorites Icon.svg" alt="Favoritos">
-                <a href="carrito.html">
-                    <img src="img/bolsa.svg" alt="Carrito">
-                </a>
-                <span>3</span>
-            </div>
-        </nav>
-    </header>
+            <span>2</span>
+        </div>
+    </nav>
+</header>
 <!-- PRODUCTO -->
     <main class="pagina-producto">
         <nav class="ruta-producto" aria-label="Ruta de navegación">
@@ -55,8 +70,10 @@
                     </button>
                 </div>
                 <figure class="imagen-principal">
-                    <img id="foto-principal" src="img/producto-anua.jpg" alt="Limpiador Anua">
-                </figure>
+    <button type="button" class="abrir-lightbox" aria-label="Ampliar fotografía" aria-haspopup="dialog">
+        <img id="foto-principal" src="img/producto-anua.jpg" alt="Limpiador Anua">
+    </button>
+</figure>
             </div>
  <!-- INFORMACIÓN -->
             <section class="detalle-producto">
@@ -84,11 +101,11 @@
                 <!-- PEC 5: SELECTOR DE CANTIDAD -->
                 <div class="opciones">
                     <p>Cantidad</p>
-                    <div class="cantidad">
-                        <button type="button" aria-label="Disminuir cantidad">−</button>
-                        <span>1</span>
-                        <button type="button" aria-label="Aumentar cantidad">+</button>
-                    </div>
+                   <div class="cantidad">
+                        <button id="restar-cantidad" type="button" aria-label="Disminuir cantidad">−</button>
+                        <span id="cantidad-producto" aria-live="polite">1</span>
+                        <button id="sumar-cantidad" type="button" aria-label="Aumentar cantidad">+</button>
+                </div>
                 </div>
                 <a href="carrito.html" class="boton-carro">
                     Añadir al carro — 19 €
@@ -130,21 +147,12 @@
     </p>
     </main>
 </footer>
-    <!-- JAVASCRIPT: GALERÍA INTERACTIVA -->
-    <script>
-        const miniaturas = document.querySelectorAll('.miniaturas button');
-        const principal = document.querySelector('#foto-principal');
-        miniaturas.forEach(function(boton) {
-            boton.addEventListener('click', function() {
-                const imagen = boton.querySelector('img');
-                principal.src = imagen.src;
-                principal.alt = imagen.alt;
-                miniaturas.forEach(function(elemento) {
-                    elemento.setAttribute('aria-pressed', 'false');
-                });
-                boton.setAttribute('aria-pressed', 'true');
-            });
-        });
-    </script>
+  <!-- LIGHTBOX DE PRODUCTO -->
+
+<dialog id="lightbox" aria-label="Fotografía ampliada">
+    <button type="button" class="cerrar-lightbox" aria-label="Cerrar imagen">
+        ×
+    </button>
+</dialog>
 </body>
 </html>
