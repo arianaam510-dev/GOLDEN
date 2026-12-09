@@ -29,6 +29,25 @@
             }
         });
 
+        // GUARDAR PRODUCTO EN EL CARRITO
+
+        botonCarro.addEventListener("click", () => {
+
+            const carrito = JSON.parse(
+                localStorage.getItem("golden-carrito")
+            ) || {
+                anua: 1,
+                beauty: 1
+            };
+
+            carrito.anua = (carrito.anua || 0) + cantidad;
+
+            localStorage.setItem(
+                "golden-carrito",
+                JSON.stringify(carrito)
+            );
+        });
+
         actualizarCantidad();
     }
 })();

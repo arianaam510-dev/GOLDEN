@@ -382,3 +382,134 @@
         font-size: 16px;
     }
 }
+// CARRITO RESPONSIVE
+
+@media (max-width: 767px) {
+
+    .carrito {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 25px 5%;
+        gap: 30px;
+    }
+
+    .lista-carrito {
+        min-width: 0;
+    }
+
+    .lista-carrito h1 {
+        font-size: 28px;
+    }
+
+    .carrito .producto-carrito {
+        display: grid;
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 15px;
+        align-items: start;
+    }
+
+    .producto-carrito > img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+    .datos-producto {
+        min-width: 0;
+    }
+
+    .datos-producto h3 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .producto-carrito .controles {
+        grid-column: 2;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .orden {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 20px;
+    }
+
+    .orden input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .orden h2 {
+        font-size: 22px;
+    }
+}
+// CHECKOUT RESPONSIVE
+
+@media (max-width: 767px) {
+
+    .checkout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 25px 5%;
+        gap: 30px;
+    }
+
+    .datos-envio {
+        min-width: 0;
+    }
+
+    .datos-envio h1 {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .datos-envio h2 {
+        font-size: 22px;
+    }
+
+    .formulario-envio {
+        width: 100%;
+    }
+
+    .formulario-envio .fila {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .formulario-envio input,
+    .formulario-envio select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .formulario-envio input[type="checkbox"] {
+        width: auto;
+    }
+
+    .resumen-pedido {
+        width: 100%;
+        min-width: 0;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .producto-resumen {
+        gap: 15px;
+    }
+
+    .producto-resumen img {
+        width: 80px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .producto-resumen h3 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+}

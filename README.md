@@ -2,122 +2,154 @@
 
 ## Descripción del proyecto
 
-GOLDEN. es una tienda online de cosmética coreana que propone el cuidado de la piel como un ritual personal. Su identidad visual combina una estética editorial y minimalista con el concepto «Tu piel, tu momento» y «The Golden Ritual».
+GOLDEN. es una tienda online de cosmética coreana que propone el cuidado de la piel como un ritual personal. Su identidad visual combina una estética minimalista y editorial con una navegación sencilla e intuitiva.
 
-Este proyecto corresponde a la PEC 4 de Diseño Web. El objetivo es trasladar el diseño de Figma de la PEC 3 a una maqueta web en HTML y CSS, manteniendo su identidad visual y preparando las interacciones que se desarrollarán en la PEC 5.
+## PEC 5 — Añadiendo interacción
+
+En esta PEC se continúa el proyecto desarrollado en la PEC 4, incorporando JavaScript para mejorar la experiencia de usuario y conectar el diseño visual con diferentes comportamientos interactivos.
+
+Se mantiene la identidad visual, la paleta cromática, la tipografía Manrope y la estructura del proyecto anterior.
 
 ## Tecnologías utilizadas
 
-- HTML5: estructura semántica de las páginas.
-- CSS3: estilos, Flexbox, Grid y transiciones.
-- JavaScript: interacción de la galería de producto.
-- Figma: diseño visual de referencia.
-- Visual Studio Code: edición del código.
-- Git y GitHub: control de versiones y entrega del proyecto.
-- Sass (SCSS): uso de variables, componentes y anidación de estilos.
-- Live Sass Compiler: compilación automática de SCSS a CSS.
+- HTML5.
+- CSS3.
+- Flexbox y CSS Grid.
+- Sass (SCSS).
+- JavaScript.
+- LocalStorage.
+- Figma.
+- Visual Studio Code.
+- Git y GitHub.
 
-## Páginas desarrolladas
+## Páginas del proyecto
 
-| Página | Archivo | Contenido |
-| --- | --- | --- |
-| Home | `Index.html` | Banner principal, categorías y productos destacados. |
-| Tienda | `tienda.html` | Catálogo de productos y estructura de filtros. |
-| Producto | `producto.html` | Galería, descripción, precio, cantidad e información desplegable. |
-| Carrito | `carrito.html` | Productos seleccionados, cantidades, código promocional y resumen del pedido. |
-| Checkout | `checkout.html` | Formulario de envío y resumen de la compra. |
-
-## Componentes reutilizables
-
-- Header: logotipo, navegación, aviso de envío gratuito, buscador e iconos de favoritos y carrito.
-- Footer: newsletter y copyright.
-- Tarjetas de productos: imagen, marca, nombre y precio.
-- Botones, campos de formulario y controles de cantidad.
-
-Los estilos compartidos del header, footer y tipografía se centralizan en `css/index.css`. Las demás hojas de estilo contienen los estilos específicos de cada página. El HTML del header y del footer se mantiene en cada archivo HTML.
-
-## Organización del proyecto
-
-- Archivos HTML: páginas principales del sitio web.
-- `css/`: estilos generales y específicos de cada página.
-- `img/`: fotografías de productos, imágenes de campaña, logotipo e iconos.
-- `fonts/`: archivos locales de la tipografía Manrope.
-
-En esta entrega se utiliza CSS directamente. El JavaScript de la galería se encuentra en `producto.html`.
-
-## Cambios respecto al diseño de Figma
-
-- Adaptación de tamaños, proporciones de imágenes y espacios al trasladar el diseño a HTML y CSS.
-- Organización de las composiciones mediante Flexbox y Grid.
-- Unificación del header, newsletter y footer para mantener la coherencia entre páginas.
-- Definición de campos con esquinas ligeramente redondeadas y botones ovalados.
-- Incorporación del aviso de envío gratuito y del icono del buscador.
-- Actualización del mensaje del banner principal a «The Golden Ritual».
-
-Se mantiene la identidad visual de GOLDEN., la paleta de tonos crema y verde, la tipografía Manrope y el enfoque editorial del diseño. La maquetación se centra en la versión de escritorio.
+| Página | Archivo |
+| --- | --- |
+| Home | Index.html |
+| Tienda | tienda.html |
+| Producto | producto.html |
+| Carrito | carrito.html |
+| Checkout | checkout.html |
 
 ## Interacciones implementadas
 
-- Navegación mediante enlaces HTML entre las páginas.
-- Cambio de imagen principal al seleccionar las miniaturas de la ficha de producto mediante JavaScript.
-- Desplegables de información del producto mediante las etiquetas HTML `details` y `summary`.
-- Efectos visuales de hover y transiciones mediante CSS.
+| Interacción | Página | Funcionamiento |
+| --- | --- | --- |
+| Menú hamburguesa | Navegación | Permite mostrar y ocultar el menú en dispositivos móviles. |
+| Slider | Home | Permite cambiar entre tres banners mediante flechas e indicadores. |
+| Filtros desplegables | Tienda | Permite mostrar y ocultar el panel de filtros en móvil. |
+| Filtrado de productos | Tienda | Filtra los productos según la categoría y marca seleccionadas. |
+| Galería de imágenes | Producto | Cambia la imagen principal al seleccionar una miniatura. |
+| Lightbox | Producto | Permite ampliar la fotografía del producto. |
+| Acordeones | Producto | Muestra y oculta los apartados de información. |
+| Selector de cantidad | Producto | Modifica las unidades y actualiza el precio. |
+| Añadir al carrito | Producto | Almacena las unidades seleccionadas mediante LocalStorage. |
+| Gestión del carrito | Carrito | Permite modificar cantidades y eliminar productos. |
+| Resumen dinámico | Carrito | Actualiza los precios, subtotal y total de compra. |
+| Contador de productos | Header | Muestra las unidades almacenadas en el carrito. |
+| Resumen de compra | Checkout | Recupera los productos y cantidades almacenados. |
+| Confirmación de pedido | Checkout | Muestra una ventana de confirmación tras validar el formulario. |
+| Newsletter | Footer | Valida el correo electrónico y muestra un mensaje de suscripción simulada. |
 
-## Funcionalidades pendientes para la PEC 5
+## Organización de JavaScript
 
-- Activación del slider del banner principal.
-- Funcionamiento de los filtros y del buscador de productos.
-- Sistema de favoritos.
-- Selector de cantidades y actualización dinámica del carrito, contador y precios.
-- Aplicación del código promocional.
-- Interacciones del formulario de checkout y pasos de compra.
-- Comportamiento del formulario de newsletter.
+El código JavaScript se encuentra separado del HTML en archivos externos, organizados según su funcionalidad.
 
-El carrito y el checkout son maquetas de una experiencia de compra; no procesan pedidos, pagos ni suscripciones reales.
+- interacciones.js: menú responsive, slider, filtros y galería.
+- lightbox.js: ampliación de fotografías.
+- acordeones.js: información desplegable del producto.
+- cantidad.js: selección de unidades y actualización del precio.
+- carrito.js: gestión de productos y cálculo de importes.
+- checkout.js: resumen y confirmación de compra.
+- contador.js: contador de productos del carrito.
+- newsletter.js: gestión del formulario de suscripción.
 
-## Diseño de referencia
+Durante el desarrollo se han utilizado conceptos trabajados en clase:
 
-[Figma — Diseño visual de la PEC 3](https://www.figma.com/design/WqtKEZPokvGzIDdZXVrjK9/Ecommerce-Golden?node-id=29-312&t=PepXFpFISiLZwY2D-1)
+- Selección de elementos del DOM.
+- Variables y constantes.
+- Funciones.
+- Eventos de usuario.
+- Condicionales.
+- Arrays.
+- Manipulación de clases.
+- Actualización dinámica del contenido.
+- Almacenamiento local.
+- Validación de formularios.
 
-## Diagrama de navegación
+## Bloques completados respecto a la PEC 4
+
+- Slider del banner principal.
+- Filtros interactivos del catálogo.
+- Galería de imágenes del producto.
+- Lightbox y acordeones.
+- Selector de cantidades.
+- Gestión dinámica del carrito.
+- Contador de productos.
+- Formulario de checkout.
+- Ventana de confirmación de pedido.
+- Formulario de newsletter.
+
+También se ha trabajado en la adaptación responsive de las páginas y en la organización del código.
+
+## Diseño responsive
+
+La web utiliza Flexbox, CSS Grid y media queries para adaptar su estructura a diferentes tamaños de pantalla.
+
+Se mantiene la identidad visual del proyecto tanto en escritorio como en dispositivos móviles, reorganizando los elementos según el espacio disponible.
+
+## Flujo de navegación y compra
+
 ```mermaid
 flowchart TD
-    A[Home]
-    B[Tienda]
-    C[Producto]
-    D[Carrito]
-    E[Checkout]
-
-    A <--> B
-    B <--> C
-    C --> D
-    D <--> E
-    D --> B
-
-    H[Header]
-    F[Footer]
-
-    H -.-> A
-    H -.-> B
-    H -.-> C
-    H -.-> D
-    H -.-> E
-
-    F -.-> A
-    F -.-> B
-    F -.-> C
-    F -.-> D
-    F -.-> E
-
-    classDef pagina fill:#E2E5DA,stroke:#405647,color:#242218
-    classDef componente fill:#405647,stroke:#405647,color:#FFFFFF
-
-    class A,B,C,D,E pagina
-    class H,F componente
+    A[Home] --> B[Tienda]
+    B --> C[Producto]
+    C --> D[Seleccionar cantidad]
+    D --> E[Carrito]
+    E --> F[Checkout]
+    F --> G[Confirmación del pedido]
+    G --> A
+    E --> B
 ```
 
-El diagrama representa el recorrido principal de compra. El menú compartido permite regresar al Home, a la tienda o al carrito desde las distintas páginas.
+## Estructura del proyecto
+
+- Archivos HTML: estructura y contenido.
+- css/: hojas de estilo.
+- scss/: variables, componentes y diseño responsive.
+- js/: funcionalidades e interacciones.
+- img/: imágenes, banners e iconos.
+- fonts/: tipografía Manrope.
 
 ## Visualización del proyecto
 
-Abrir `Index.html` en el navegador o utilizar Live Server desde Visual Studio Code para visualizar la maqueta y recorrer las páginas.
+Para visualizar correctamente el proyecto, se puede utilizar un servidor local.
+
+Desde la terminal de Visual Studio Code:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abrir en el navegador:
+
+http://localhost:8000/Index.html
+
+## Conclusiones
+
+El desarrollo de la PEC 5 ha permitido transformar la maquetación estática de la PEC 4 en una experiencia interactiva, aplicando los conocimientos adquiridos sobre JavaScript y manipulación del DOM.
+
+Las interacciones incorporadas buscan mejorar la navegación, facilitar la consulta de productos y simular el proceso de compra de una tienda online.
+
+## Alcance del proyecto
+
+GOLDEN. es un prototipo académico de comercio electrónico. El proceso de compra y la suscripción al newsletter son simulaciones y no realizan transacciones reales.
+
+El buscador, los favoritos y el código promocional quedan como posibilidades de desarrollo futuro.
+
+## Autora
+
+Ariana Ayala Muñoz
+
+PEC 5 — Añadiendo interacción

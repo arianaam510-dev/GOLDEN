@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/checkout.css">
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/interacciones.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+    <script src="js/contador.js" defer></script>
+    <script src="js/newsletter.js" defer></script>
 </head>
 <body>
  <!-- HEADER -->
@@ -18,11 +22,15 @@
                     <img src="img/Logo golden.png" alt="Golden">
                 </a>
             </div>
-            <div class="menu">
-                <a href="Index.html">Home</a>
-                <a href="tienda.html">Tienda</a>
-                <a href="nosotros.html">Sobre nosotros</a>
-            </div>
+            <button class="menu-toggle" type="button"
+               aria-expanded="false"
+               aria-controls="menu-principal"
+               aria-label="Menú">☰</button>
+
+        <div class="menu" id="menu-principal">
+            <a href="Index.html">Home</a>
+            <a href="tienda.html">Tienda</a>
+        </div>
             <div class="buscador">
                 <input type="search" placeholder="Buscar" aria-label="Buscar">
             </div>
@@ -44,7 +52,7 @@
             </p>
             <h1>Finaliza tu compra.</h1>
             <h2>Información de envío</h2>
-            <form class="formulario-envio" onsubmit="return false;">
+            <form class="formulario-envio" method="post">
                 <div class="fila">
                     <label>
                         Nombre
@@ -103,12 +111,12 @@
  <!-- RESUMEN DEL PEDIDO -->
         <aside class="resumen-pedido">
             <h2>Resumen del pedido</h2>
-            <article class="producto-resumen">
+            <article class="producto-resumen" data-id="anua" data-precio="19">
                 <img src="img/producto-anua.jpg" alt="Limpiador Anua">
                 <div>
                     <p>Anua</p>
                     <h3>Espuma Limpiadora Heartleaf Quercetinol Pore</h3>
-                    <p>150 ml · Cantidad: 1</p>
+                    <p>150 ml · Cantidad: <span class="cantidad-resumen">1</span></p>
                     <strong>19 €</strong>
                 </div>
             </article>
@@ -117,7 +125,7 @@
                 <div>
                     <p>Beauty of Joseon</p>
                     <h3>Relief Sun: Rice + Niacinamide</h3>
-                    <p>50 ml · Cantidad: 1</p>
+                    <p>50 ml · Cantidad: <span class="cantidad-resumen">1</span></p>
                     <strong>15 €</strong>
                 </div>
             </article>
@@ -139,7 +147,7 @@
 <footer>
     <section class="newsletter">
         <h2>Suscríbete a nuestro<br>newsletter.</h2>
-        <form onsubmit="return false;">
+        <form class="formulario-newsletter"="return false;">
             <label for="correo">
                 Recibe novedades, lanzamientos y promociones exclusivas.
             </label>
@@ -154,5 +162,24 @@
         © 2026 GOLDEN. Todos los derechos reservados.
     </p>
 </footer>
+<!-- CONFIRMACIÓN DEL PEDIDO -->
+
+<dialog id="confirmacion-pedido" aria-labelledby="titulo-confirmacion">
+
+    <p class="marca-confirmacion">GOLDEN.</p>
+
+    <span class="icono-confirmacion" aria-hidden="true">✓</span>
+
+    <h2 id="titulo-confirmacion">¡Gracias por tu pedido!</h2>
+
+    <p>Tu pedido simulado se ha registrado correctamente.</p>
+
+    <a href="Index.html" class="volver-home">
+        Seguir explorando →
+    </a>
+
+    <small>Compra simulada · Sin cargos reales</small>
+
+</dialog>
 </body>
 </html>

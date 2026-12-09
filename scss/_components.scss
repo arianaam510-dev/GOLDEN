@@ -71,3 +71,70 @@
     font-size: 24px;
     cursor: pointer;
 }
+// CARRITO VACÍO
+
+#carrito-vacio {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--color-texto-secundario);
+}
+
+#carrito-vacio[hidden],
+.orden a[hidden] {
+    display: none;
+}
+// CONFIRMACIÓN DEL PEDIDO
+
+#confirmacion-pedido {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(90vw, 450px);
+    padding: 35px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 16px;
+    background: var(--color-fondo);
+    text-align: center;
+}
+
+#confirmacion-pedido::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.marca-confirmacion {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.icono-confirmacion {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 25px auto;
+    border-radius: 50%;
+    background: #E2E5DA;
+    color: #405647;
+    font-size: 32px;
+}
+
+#confirmacion-pedido h2 {
+    color: #405647;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.volver-home {
+    display: block;
+    padding: 15px;
+    margin: 25px 0;
+    background: #405647;
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+}
+
+#confirmacion-pedido small {
+    font-size: 12px;
+}
