@@ -1,8 +1,24 @@
 (() => {
     "use strict";
+
     console.log("JavaScript de GOLDEN conectado");
 
-    // MENÚ HAMBURGUESA
+    // TÍTULO DE LA SECCIÓN DE FAVORITOS
+
+if (document.querySelector(".catalogo")) {
+
+    const esFavoritos = new URLSearchParams(
+        window.location.search
+    ).get("favoritos") === "true";
+
+    const tituloTienda = document.querySelector("main h1");
+
+    if (esFavoritos && tituloTienda) {
+        tituloTienda.textContent = "Mis favoritos";
+    }
+}
+    // 01. MENÚ HAMBURGUESA
+
     const botonMenu = document.querySelector(".menu-toggle");
     const menu = document.querySelector(".menu");
     const navegacion = document.querySelector(".navegacion");
@@ -20,160 +36,260 @@
         });
     }
 
-})();
-// FILTROS DESPLEGABLES
 
-const botonFiltros = document.querySelector(".boton-filtros");
-const panelFiltros = document.querySelector("#panel-filtros");
-const catalogo = document.querySelector(".catalogo");
+    // 02. FILTROS DESPLEGABLES
 
-if (botonFiltros && panelFiltros && catalogo) {
+    const botonFiltros = document.querySelector(".boton-filtros");
+    const panelFiltros = document.querySelector("#panel-filtros");
+    const catalogo = document.querySelector(".catalogo");
 
-    catalogo.classList.add("filtros-listos");
+    if (botonFiltros && panelFiltros && catalogo) {
 
-    botonFiltros.addEventListener("click", () => {
-        const abierto = panelFiltros.classList.toggle("is-open");
+        catalogo.classList.add("filtros-listos");
 
-        botonFiltros.setAttribute("aria-expanded", String(abierto));
-    });
-}
-// SLIDER DEL BANNER
+        botonFiltros.addEventListener("click", () => {
 
-const imagenBanner = document.querySelector("#imagen-banner");
-const flechaIzquierda = document.querySelector(".flecha.izquierda");
-const flechaDerecha = document.querySelector(".flecha.derecha");
-const indicadores = document.querySelectorAll(".indicadores .circulo");
+            const abierto = panelFiltros.classList.toggle("is-open");
 
-const imagenes = [
-    "img/banner principal.jpg",
-    "img/banner_2.jpg",
-    "img/banner_3.jpg"
-];
+            botonFiltros.setAttribute("aria-expanded", String(abierto));
 
-const etiquetaBanner = document.querySelector(".banner .etiqueta-banner");
-const tituloBanner = document.querySelector(".banner h1");
-const descripcionBanner = document.querySelector(".banner .contenido p");
-
-const textosBanner = [
-    {
-        etiqueta: "THE GOLDEN RITUAL",
-        titulo: "Tu piel,\ntu momento.",
-        descripcion: "Descubre el cuidado coreano para una piel sana, equilibrada y luminosa.",
-        alt: "Modelo aplicándose crema facial"
-    },
-    {
-        etiqueta: "THE ANUA EDIT",
-        titulo: "Tu ritual diario.",
-        descripcion: "Equilibrio e hidratación en cada paso.",
-        alt: "Modelo y productos de cuidado facial Anua"
-    },
-    {
-        etiqueta: "THE SKINCARE EDIT",
-        titulo: "Esenciales para tu piel.",
-        descripcion: "Encuentra el cuidado que tu piel necesita.",
-        alt: "Selección de productos de skincare coreano"
+        });
     }
-];
-let indiceActual = 0;
 
-if (imagenBanner && flechaIzquierda && flechaDerecha) {
 
-    function cambiarBanner(indice) {
-        indiceActual = (indice + imagenes.length) % imagenes.length;
+    // 03. SLIDER DEL BANNER
 
-       imagenBanner.src = imagenes[indiceActual];
-       imagenBanner.closest(".banner").dataset.slide = indiceActual;
+    const imagenBanner = document.querySelector("#imagen-banner");
+    const flechaIzquierda = document.querySelector(".flecha.izquierda");
+    const flechaDerecha = document.querySelector(".flecha.derecha");
+    const indicadores = document.querySelectorAll(".indicadores .circulo");
 
-    const texto = textosBanner[indiceActual];
+    const etiquetaBanner = document.querySelector(".banner .etiqueta-banner");
+    const tituloBanner = document.querySelector(".banner h1");
+    const descripcionBanner = document.querySelector(".banner .contenido p");
+    const banner = document.querySelector(".banner");
 
-if (etiquetaBanner && tituloBanner && descripcionBanner) {
-    etiquetaBanner.textContent = texto.etiqueta;
-    tituloBanner.textContent = texto.titulo;
-    descripcionBanner.textContent = texto.descripcion;
-    imagenBanner.alt = texto.alt;
-}
+    const imagenes = [
+        "img/banner principal.jpg",
+        "img/banner_2.jpg",
+        "img/banner_3.jpg"
+    ];
+
+    const textosBanner = [
+        {
+            etiqueta: "THE GOLDEN RITUAL",
+            titulo: "Tu piel,\ntu momento.",
+            descripcion: "Descubre el cuidado coreano para una piel sana, equilibrada y luminosa.",
+            alt: "Modelo aplicándose crema facial"
+        },
+        {
+            etiqueta: "THE ANUA EDIT",
+            titulo: "Tu ritual diario.",
+            descripcion: "Equilibrio e hidratación en cada paso.",
+            alt: "Modelo y productos de cuidado facial Anua"
+        },
+        {
+            etiqueta: "THE SKINCARE EDIT",
+            titulo: "Esenciales para tu piel.",
+            descripcion: "Encuentra el cuidado que tu piel necesita.",
+            alt: "Selección de productos de skincare coreano"
+        }
+    ];
+
+    let indiceActual = 0;
+
+    if (imagenBanner && flechaIzquierda && flechaDerecha && banner) {
+
+        function cambiarBanner(indice) {
+
+            indiceActual = (indice + imagenes.length) % imagenes.length;
+
+            const texto = textosBanner[indiceActual];
+
+            imagenBanner.src = imagenes[indiceActual];
+            imagenBanner.alt = texto.alt;
+            banner.dataset.slide = indiceActual;
+
+            if (etiquetaBanner && tituloBanner && descripcionBanner) {
+
+                etiquetaBanner.textContent = texto.etiqueta;
+                tituloBanner.textContent = texto.titulo;
+                descripcionBanner.textContent = texto.descripcion;
+
+            }
+
+            indicadores.forEach((indicador, posicion) => {
+
+                indicador.classList.toggle(
+                    "activo",
+                    posicion === indiceActual
+                );
+
+                if (posicion === indiceActual) {
+                    indicador.setAttribute("aria-current", "true");
+                } else {
+                    indicador.removeAttribute("aria-current");
+                }
+
+            });
+        }
+
+        flechaDerecha.addEventListener("click", () => {
+            cambiarBanner(indiceActual + 1);
+        });
+
+        flechaIzquierda.addEventListener("click", () => {
+            cambiarBanner(indiceActual - 1);
+        });
 
         indicadores.forEach((indicador, posicion) => {
-            indicador.classList.toggle("activo", posicion === indiceActual);
 
-            if (posicion === indiceActual) {
-                indicador.setAttribute("aria-current", "true");
-            } else {
-                indicador.removeAttribute("aria-current");
-            }
+            indicador.addEventListener("click", () => {
+                cambiarBanner(posicion);
+            });
+
         });
     }
 
-    flechaDerecha.addEventListener("click", () => {
-        cambiarBanner(indiceActual + 1);
-    });
 
-    flechaIzquierda.addEventListener("click", () => {
-        cambiarBanner(indiceActual - 1);
-    });
+    // 04. FILTROS, BUSCADOR Y FAVORITOS
 
-    indicadores.forEach((indicador, posicion) => {
-        indicador.addEventListener("click", () => {
-            cambiarBanner(posicion);
+    const casillas = document.querySelectorAll(".filtros input");
+    const productos = document.querySelectorAll(".productos .producto");
+    const buscador = document.querySelector(".buscador input");
+    const sinResultados = document.querySelector("#sin-resultados");
+
+    const parametros = new URLSearchParams(window.location.search);
+    const modoFavoritos = parametros.get("favoritos") === "true";
+
+    function filtrarProductos() {
+
+        const categorias = Array.from(casillas)
+            .filter(casilla => casilla.checked && casilla.name === "categoria")
+            .map(casilla => casilla.value);
+
+        const marcas = Array.from(casillas)
+            .filter(casilla => casilla.checked && casilla.name === "marca")
+            .map(casilla => casilla.value);
+
+        const busqueda = buscador
+            ? buscador.value.toLowerCase().trim()
+            : "";
+
+        const favoritosGuardados = JSON.parse(
+            localStorage.getItem("golden-favoritos")
+        ) || [];
+
+        productos.forEach(producto => {
+
+            const coincideCategoria =
+                categorias.length === 0 ||
+                categorias.includes(producto.dataset.categoria);
+
+            const coincideMarca =
+                marcas.length === 0 ||
+                marcas.includes(producto.dataset.marca);
+
+            const coincideBusqueda =
+                producto.textContent.toLowerCase().includes(busqueda);
+
+            const botonFavorito =
+                producto.querySelector(".boton-favorito");
+
+            const coincideFavorito =
+                !modoFavoritos ||
+                (botonFavorito &&
+                favoritosGuardados.includes(botonFavorito.dataset.favorito));
+
+            producto.hidden = !(
+                coincideCategoria &&
+                coincideMarca &&
+                coincideBusqueda &&
+                coincideFavorito
+            );
+
         });
+
+        if (sinResultados) {
+
+            sinResultados.hidden = Array.from(productos)
+                .some(producto => !producto.hidden);
+
+            sinResultados.textContent = modoFavoritos
+                ? "No hay favoritos que coincidan con tu selección."
+                : "No encontramos productos que coincidan con tu búsqueda.";
+
+        }
+    }
+
+    casillas.forEach(casilla => {
+
+        casilla.addEventListener("change", filtrarProductos);
+
     });
-}
 
-// FILTRADO DE PRODUCTOS
+    if (buscador) {
 
-// FILTRADO DE PRODUCTOS
+        if (catalogo) {
 
-const casillas = document.querySelectorAll(".filtros input");
-const productos = document.querySelectorAll(".productos .producto");
+            buscador.value = parametros.get("buscar") || "";
 
-function filtrarProductos() {
+            filtrarProductos();
 
-    const categorias = Array.from(casillas)
-        .filter(casilla => casilla.checked && casilla.name === "categoria")
-        .map(casilla => casilla.value);
+            buscador.addEventListener("input", filtrarProductos);
 
-    const marcas = Array.from(casillas)
-        .filter(casilla => casilla.checked && casilla.name === "marca")
-        .map(casilla => casilla.value);
+        } else {
 
-    productos.forEach(producto => {
+            buscador.addEventListener("keydown", evento => {
 
-        const coincideCategoria =
-            categorias.length === 0 ||
-            categorias.includes(producto.dataset.categoria);
+                if (evento.key === "Enter") {
 
-        const coincideMarca =
-            marcas.length === 0 ||
-            marcas.includes(producto.dataset.marca);
+                    evento.preventDefault();
 
-        producto.hidden = !(coincideCategoria && coincideMarca);
-    });
-}
+                    window.location.href = "tienda.html?buscar=" +
+                        encodeURIComponent(buscador.value.trim());
 
-casillas.forEach(casilla => {
-    casilla.addEventListener("change", filtrarProductos);
-});
-
-// GALERÍA INTERACTIVA DE PRODUCTO
-
-const miniaturas = document.querySelectorAll(".miniaturas button");
-const principal = document.querySelector("#foto-principal");
-
-if (principal && miniaturas.length > 0) {
-
-    miniaturas.forEach(boton => {
-        boton.addEventListener("click", () => {
-
-            const imagen = boton.querySelector("img");
-
-            principal.src = imagen.src;
-            principal.alt = imagen.alt;
-
-            miniaturas.forEach(elemento => {
-                elemento.setAttribute("aria-pressed", "false");
+                }
             });
+        }
+    }
 
-            boton.setAttribute("aria-pressed", "true");
+    if (catalogo) {
+
+        document.addEventListener(
+            "favoritosActualizados",
+            filtrarProductos
+        );
+
+    }
+
+
+    // 05. GALERÍA INTERACTIVA DE PRODUCTO
+
+    const miniaturas = document.querySelectorAll(".miniaturas button");
+    const principal = document.querySelector("#foto-principal");
+
+    if (principal && miniaturas.length > 0) {
+
+        miniaturas.forEach(boton => {
+
+            boton.addEventListener("click", () => {
+
+                const imagen = boton.querySelector("img");
+
+                if (!imagen) return;
+
+                principal.src = imagen.src;
+                principal.alt = imagen.alt;
+
+                miniaturas.forEach(elemento => {
+                    elemento.setAttribute("aria-pressed", "false");
+                });
+
+                boton.setAttribute("aria-pressed", "true");
+
+            });
         });
-    });
-}
+    }
+
+})();

@@ -1,23 +1,34 @@
 (() => {
     "use strict";
 
-    // RECUPERAR ELEMENTOS DEL HTML
+    // ELEMENTOS DEL HTML
 
     const productos = document.querySelectorAll(".producto-resumen");
     const subtotalCheckout = document.querySelector("#subtotal-checkout");
+    const descuentoCheckout = document.querySelector("#descuento-checkout");
     const envioCheckout = document.querySelector("#envio-checkout");
     const totalCheckout = document.querySelector("#total-checkout");
     const formulario = document.querySelector(".formulario-envio");
     const contadorBolsa = document.querySelector(".iconos > span");
+    const confirmacion = document.querySelector("#confirmacion-pedido");
 
-    // RECUPERAR CARRITO
+    // RECUPERAR CARRITO Y PROMOCIÓN
 
     const carrito = JSON.parse(
         localStorage.getItem("golden-carrito")
     ) || { anua: 1, beauty: 1 };
 
+    const descuentoActivo =
+        localStorage.getItem("golden-promocion") === "GOLDEN10";
+
     let subtotal = 0;
     let unidades = 0;
+
+    // FORMATO DE PRECIOS
+
+    function formatoPrecio(precio) {
+        return precio.toFixed(2).replace(".", ",") + " €";
+    }
 
     // ACTUALIZAR PRODUCTOS
 
@@ -28,23 +39,48 @@
         const cantidad = carrito[id] || 0;
 
         if (cantidad === 0) {
+
             producto.remove();
+
         } else {
-            producto.querySelector(".cantidad-resumen").textContent = cantidad;
-            producto.querySelector("strong").textContent = `${precio * cantidad} €`;
+
+            producto.querySelector(".cantidad-resumen")
+                .textContent = cantidad;
+
+            producto.querySelector("strong")
+                .textContent = formatoPrecio(precio * cantidad);
 
             subtotal += precio * cantidad;
             unidades += cantidad;
+
         }
     });
 
+    // CALCULAR DESCUENTO Y TOTAL
+
+    const descuento = descuentoActivo
+        ? Math.round(subtotal * 10) / 100
+        : 0;
+
+    const total = subtotal - descuento;
+
     // ACTUALIZAR RESUMEN
 
-    if (subtotalCheckout && totalCheckout && envioCheckout) {
+    if (subtotalCheckout) {
+        subtotalCheckout.textContent = formatoPrecio(subtotal);
+    }
 
-        subtotalCheckout.textContent = `${subtotal} €`;
-        totalCheckout.textContent = `${subtotal} €`;
+    if (descuentoCheckout) {
+        descuentoCheckout.textContent = descuento > 0
+            ? "−" + formatoPrecio(descuento)
+            : formatoPrecio(0);
+    }
 
+    if (totalCheckout) {
+        totalCheckout.textContent = formatoPrecio(total);
+    }
+
+    if (envioCheckout) {
         envioCheckout.textContent = subtotal === 0
             ? "—"
             : subtotal >= 20 ? "Gratis" : "Por calcular";
@@ -54,11 +90,12 @@
         contadorBolsa.textContent = unidades;
     }
 
-    // VALIDACIÓN DEL FORMULARIO
+    // CONFIRMACIÓN DEL PEDIDO
 
-    if (formulario) {
+    if (formulario && confirmacion) {
 
         formulario.addEventListener("submit", evento => {
+
             evento.preventDefault();
 
             if (subtotal === 0) {
@@ -66,18 +103,23 @@
                 return;
             }
 
-           const confirmacion = document.querySelector("#confirmacion-pedido");
+            localStorage.setItem(
+                "golden-carrito",
+                JSON.stringify({ anua: 0, beauty: 0 })
+            );
 
-localStorage.setItem(
-    "golden-carrito",
-    JSON.stringify({ anua: 0, beauty: 0 })
-);
+            localStorage.removeItem("golden-promocion");
 
-confirmacion.showModal();
+            if (contadorBolsa) {
+                contadorBolsa.textContent = "0";
+            }
 
-confirmacion.addEventListener("close", () => {
-    window.location.href = "Index.html";
-}, { once: true });
+            confirmacion.showModal();
+
+            confirmacion.addEventListener("close", () => {
+                window.location.href = "Index.html";
+            }, { once: true });
+
         });
     }
 

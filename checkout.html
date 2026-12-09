@@ -4,73 +4,112 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Golden - Checkout</title>
+
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/checkout.css">
     <link rel="stylesheet" href="css/main.css">
+
     <script src="js/interacciones.js" defer></script>
-    <script src="js/checkout.js" defer></script>
+    <script src="js/checkout.js?v=3" defer></script>
     <script src="js/contador.js" defer></script>
     <script src="js/newsletter.js" defer></script>
 </head>
-<body>
- <!-- HEADER -->
-    <header>
-        <div class="barra-verde"></div>
-        <nav class="navegacion">
-            <div class="logo">
-                <a href="Index.html">
-                    <img src="img/Logo golden.png" alt="Golden">
-                </a>
-            </div>
-            <button class="menu-toggle" type="button"
-               aria-expanded="false"
-               aria-controls="menu-principal"
-               aria-label="Menú">☰</button>
 
-        <div class="menu" id="menu-principal">
-            <a href="Index.html">Home</a>
-            <a href="tienda.html">Tienda</a>
-        </div>
-            <div class="buscador">
-                <input type="search" placeholder="Buscar" aria-label="Buscar">
+<body>
+
+    <!-- CABECERA -->
+
+    <header>
+
+        <p class="barra-verde" style="color: white;">
+            Envío gratuito en pedidos desde 20 €
+        </p>
+
+        <nav class="navegacion">
+
+            <a href="Index.html" class="logo">
+                <img src="img/Logo golden.png" alt="Golden">
+            </a>
+
+            <button class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="menu-principal"
+                aria-label="Menú">☰</button>
+
+            <div class="menu" id="menu-principal">
+                <a href="Index.html">Home</a>
+                <a href="tienda.html">Tienda</a>
             </div>
+
+            <div class="buscador">
+                <img src="img/Search.svg" alt="">
+                <input type="search"
+                    placeholder="Buscar"
+                    aria-label="Buscar">
+            </div>
+
             <div class="iconos">
-                <img src="img/Favorites Icon.svg" alt="Favoritos">
+
+                <a href="tienda.html?favoritos=true"
+                    aria-label="Ver favoritos">
+                    <img src="img/Favorites Icon.svg" alt="Favoritos">
+                </a>
+
                 <a href="carrito.html">
                     <img src="img/bolsa.svg" alt="Carrito">
                 </a>
+
                 <span>2</span>
+
             </div>
+
         </nav>
+
     </header>
+
+
     <!-- CHECKOUT -->
+
     <main class="checkout">
+
         <section class="datos-envio">
+
             <p class="pasos">
                 <strong aria-current="step">Dirección</strong>
                 <span>— Envío — Pago</span>
             </p>
+
             <h1>Finaliza tu compra.</h1>
+
             <h2>Información de envío</h2>
+
             <form class="formulario-envio" method="post">
+
                 <div class="fila">
+
                     <label>
                         Nombre
                         <input type="text" name="nombre" required>
                     </label>
+
                     <label>
                         Apellidos
                         <input type="text" name="apellidos" required>
                     </label>
+
                 </div>
+
                 <label>
                     Dirección
                     <input type="text" name="direccion" required>
                 </label>
+
                 <label>
                     Apartamento, casa, etc. (opcional)
                     <input type="text" name="apartamento">
                 </label>
+
                 <label>
                     Ciudad
                     <input type="text" name="ciudad" required>
@@ -89,97 +128,176 @@
                         Código postal
                         <input type="text" name="codigo-postal" required>
                     </label>
+
                 </div>
+
                 <label>
                     Correo electrónico
                     <input type="email" name="correo" required>
                 </label>
+
                 <label class="guardar">
                     <input type="checkbox" name="guardar">
                     Guardar información
                 </label>
-<!-- PEC 5: Continuar al envío -->
+
                 <button type="submit" class="boton-envio">
                     Continuar al envío
                 </button>
 
             </form>
+
             <a href="carrito.html" class="volver-carrito">
                 Volver al carrito
             </a>
+
         </section>
- <!-- RESUMEN DEL PEDIDO -->
+
+
+        <!-- RESUMEN DEL PEDIDO -->
+
         <aside class="resumen-pedido">
+
             <h2>Resumen del pedido</h2>
-            <article class="producto-resumen" data-id="anua" data-precio="19">
-                <img src="img/producto-anua.jpg" alt="Limpiador Anua">
+
+
+            <!-- PRODUCTO ANUA -->
+
+            <article class="producto-resumen"
+                data-id="anua"
+                data-precio="19">
+
+                <img src="img/producto-anua.jpg"
+                    alt="Limpiador Anua">
+
                 <div>
+
                     <p>Anua</p>
+
                     <h3>Espuma Limpiadora Heartleaf Quercetinol Pore</h3>
-                    <p>150 ml · Cantidad: <span class="cantidad-resumen">1</span></p>
+
+                    <p>
+                        150 ml · Cantidad:
+                        <span class="cantidad-resumen">1</span>
+                    </p>
+
                     <strong>19 €</strong>
+
                 </div>
+
             </article>
-            <article class="producto-resumen">
-                <img src="img/Beauty of Joseon - Relief Sun- Rice +  Niacinamide.jpg" alt="Protector solar Beauty of Joseon">
+
+
+            <!-- PRODUCTO BEAUTY OF JOSEON -->
+
+            <article class="producto-resumen"
+                data-id="beauty"
+                data-precio="15">
+
+                <img src="img/Beauty of Joseon - Relief Sun- Rice +  Niacinamide.jpg"
+                    alt="Protector solar Beauty of Joseon">
+
                 <div>
+
                     <p>Beauty of Joseon</p>
+
                     <h3>Relief Sun: Rice + Niacinamide</h3>
-                    <p>50 ml · Cantidad: <span class="cantidad-resumen">1</span></p>
+
+                    <p>
+                        50 ml · Cantidad:
+                        <span class="cantidad-resumen">1</span>
+                    </p>
+
                     <strong>15 €</strong>
+
                 </div>
+
             </article>
+
+
+            <!-- IMPORTES Y DESCUENTO -->
+
             <dl class="costes">
+
                 <dt>Subtotal</dt>
-                <dd>34 €</dd>
+                <dd id="subtotal-checkout">34,00 €</dd>
+
                 <dt>Descuento</dt>
-                <dd>0 €</dd>
+                <dd id="descuento-checkout">0,00 €</dd>
+
                 <dt>Envío</dt>
-                <dd>Por calcular</dd>
+                <dd id="envio-checkout">Por calcular</dd>
+
             </dl>
+
             <p class="total-pedido">
+
                 <strong>Total</strong>
-                <strong>34 €</strong>
+
+                <strong id="total-checkout">34,00 €</strong>
+
             </p>
+
         </aside>
-    </section>
+
     </main>
-<footer>
-    <section class="newsletter">
-        <h2>Suscríbete a nuestro<br>newsletter.</h2>
-        <form class="formulario-newsletter"="return false;">
-            <label for="correo">
-                Recibe novedades, lanzamientos y promociones exclusivas.
-            </label>
-            <div class="campo-newsletter">
-                <input type="email" id="correo" name="correo"
-                    placeholder="Correo electrónico" required>
-                <button type="submit">Suscribirme</button>
-            </div>
-        </form>
-    </section>
-    <p class="copyright">
-        © 2026 GOLDEN. Todos los derechos reservados.
-    </p>
-</footer>
-<!-- CONFIRMACIÓN DEL PEDIDO -->
 
-<dialog id="confirmacion-pedido" aria-labelledby="titulo-confirmacion">
 
-    <p class="marca-confirmacion">GOLDEN.</p>
+    <!-- FOOTER -->
 
-    <span class="icono-confirmacion" aria-hidden="true">✓</span>
+    <footer>
 
-    <h2 id="titulo-confirmacion">¡Gracias por tu pedido!</h2>
+        <section class="newsletter">
 
-    <p>Tu pedido simulado se ha registrado correctamente.</p>
+            <h2>Suscríbete a nuestro<br>newsletter.</h2>
 
-    <a href="Index.html" class="volver-home">
-        Seguir explorando →
-    </a>
+            <form class="formulario-newsletter">
 
-    <small>Compra simulada · Sin cargos reales</small>
+                <label for="correo">
+                    Recibe novedades, lanzamientos y promociones exclusivas.
+                </label>
 
-</dialog>
+                <div class="campo-newsletter">
+
+                    <input type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="Correo electrónico"
+                        required>
+
+                    <button type="submit">
+                        Suscribirme
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <p class="copyright">
+            © 2026 GOLDEN. Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+
+    <!-- CONFIRMACIÓN DEL PEDIDO -->
+
+    <dialog id="confirmacion-pedido"
+        aria-labelledby="titulo-confirmacion">
+
+        <p class="marca-confirmacion">GOLDEN.</p>
+
+        <span class="icono-confirmacion" aria-hidden="true">✓</span>
+
+        <h2 id="titulo-confirmacion">¡Gracias por tu pedido!</h2>
+
+        <p>Tu pedido se ha registrado correctamente.</p>
+        <a href="Index.html" class="volver-home">
+            Seguir explorando →
+        </a>
+    </dialog>
+
 </body>
 </html>

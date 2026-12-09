@@ -4,130 +4,274 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Golden - Carrito</title>
+
     <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/carrito.css"> 
+    <link rel="stylesheet" href="css/carrito.css">
     <link rel="stylesheet" href="css/main.css">
+
     <script src="js/interacciones.js" defer></script>
     <script src="js/carrito.js" defer></script>
     <script src="js/contador.js" defer></script>
     <script src="js/newsletter.js" defer></script>
 </head>
+
 <body>
-   <header>
-    <p class="barra-verde" style="color: white;">
-        Envío gratuito en pedidos desde 20 €
-    </p>
-    <nav class="navegacion">
-        <a href="Index.html" class="logo">
-            <img src="img/Logo golden.png" alt="Golden">
-        </a>
-        <button class="menu-toggle" type="button"
-           aria-expanded="false"
-           aria-controls="menu-principal"
-           aria-label="Menú">☰</button>
 
-<div class="menu" id="menu-principal">
-        <a href="Index.html">Home</a>
-        <a href="tienda.html">Tienda</a>
-</div>
-        <div class="buscador">
-            <img src="img/Search.svg" alt="">
-            <input type="search" placeholder="Buscar" aria-label="Buscar">
-        </div>
-        <div class="iconos">
-            <img src="img/Favorites Icon.svg" alt="Favoritos">
-            <a href="carrito.html">
-                <img src="img/bolsa.svg" alt="Carrito">
+    <!-- CABECERA -->
+
+    <header>
+
+        <p class="barra-verde" style="color: white;">
+            Envío gratuito en pedidos desde 20 €
+        </p>
+
+        <nav class="navegacion">
+
+            <a href="Index.html" class="logo">
+                <img src="img/Logo golden.png" alt="Golden">
             </a>
-            <span>2</span>
-        </div>
-    </nav>
-</header>
+
+            <button class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="menu-principal"
+                aria-label="Menú">☰</button>
+
+            <div class="menu" id="menu-principal">
+                <a href="Index.html">Home</a>
+                <a href="tienda.html">Tienda</a>
+            </div>
+
+            <div class="buscador">
+                <img src="img/Search.svg" alt="">
+                <input type="search"
+                    placeholder="Buscar"
+                    aria-label="Buscar">
+            </div>
+
+            <div class="iconos">
+
+                <a href="tienda.html?favoritos=true"
+                    aria-label="Ver favoritos">
+                    <img src="img/Favorites Icon.svg" alt="Favoritos">
+                </a>
+
+                <a href="carrito.html">
+                    <img src="img/bolsa.svg" alt="Carrito">
+                </a>
+
+                <span>2</span>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- CARRITO -->
+
     <main class="carrito">
-    <section class="lista-carrito">
-        <h1>Tu carrito.</h1>
-        <p class="subtitulo">2 productos seleccionados</p>
-        <article class="producto-carrito" data-id="anua" data-precio="19">
-            <img src="img/producto-anua.jpg" alt="Limpiador Anua">
-            <div class="datos-producto">
-                <p class="marca">Anua</p>
-                <h3>Espuma Limpiadora Heartleaf Quercetinol Pore</h3>
-                <p>150 ml</p>
-                <strong>19 €</strong>
-            </div>
-            <div class="controles">
-                <div class="cantidad">
-                    <button type="button" aria-label="Disminuir cantidad">−</button>
-                    <span>1</span>
-                    <button type="button" aria-label="Aumentar cantidad">+</button>
+
+        <section class="lista-carrito">
+
+            <h1>Tu carrito.</h1>
+
+            <p class="subtitulo">2 productos seleccionados</p>
+
+
+            <!-- PRODUCTO ANUA -->
+
+            <article class="producto-carrito"
+                data-id="anua"
+                data-precio="19">
+
+                <img src="img/producto-anua.jpg"
+                    alt="Limpiador Anua">
+
+                <div class="datos-producto">
+
+                    <p class="marca">Anua</p>
+
+                    <h3>Espuma Limpiadora Heartleaf Quercetinol Pore</h3>
+
+                    <p>150 ml</p>
+
+                    <strong>19 €</strong>
+
                 </div>
-                <button type="button" class="quitar">Quitar</button>
-            </div>
-        </article>
-       <article class="producto-carrito" data-id="beauty" data-precio="15">
-            <img src="img/Beauty of Joseon - Relief Sun- Rice +  Niacinamide.jpg" alt="Protector solar Beauty of Joseon">
-            <div class="datos-producto">
-                <p class="marca">Beauty of Joseon</p>
-                <h3>Relief Sun: Rice + Niacinamide</h3>
-                <p>50 ml</p>
-                <strong>15 €</strong>
-            </div>
-            <div class="controles">
-                <div class="cantidad">
-                    <button type="button" aria-label="Disminuir cantidad">−</button>
-                    <span>1</span>
-                    <button type="button" aria-label="Aumentar cantidad">+</button>
+
+                <div class="controles">
+
+                    <div class="cantidad">
+
+                        <button type="button"
+                            aria-label="Disminuir cantidad">−</button>
+
+                        <span>1</span>
+
+                        <button type="button"
+                            aria-label="Aumentar cantidad">+</button>
+
+                    </div>
+
+                    <button type="button" class="quitar">
+                        Quitar
+                    </button>
+
                 </div>
-                <button type="button" class="quitar">Quitar</button>
-            </div>
-        </article>
-        <p id="carrito-vacio" hidden aria-live="polite">
-         Tu carrito está vacío.
+
+            </article>
+
+
+            <!-- PRODUCTO BEAUTY OF JOSEON -->
+
+            <article class="producto-carrito"
+                data-id="beauty"
+                data-precio="15">
+
+                <img src="img/Beauty of Joseon - Relief Sun- Rice +  Niacinamide.jpg"
+                    alt="Protector solar Beauty of Joseon">
+
+                <div class="datos-producto">
+
+                    <p class="marca">Beauty of Joseon</p>
+
+                    <h3>Relief Sun: Rice + Niacinamide</h3>
+
+                    <p>50 ml</p>
+
+                    <strong>15 €</strong>
+
+                </div>
+
+                <div class="controles">
+
+                    <div class="cantidad">
+
+                        <button type="button"
+                            aria-label="Disminuir cantidad">−</button>
+
+                        <span>1</span>
+
+                        <button type="button"
+                            aria-label="Aumentar cantidad">+</button>
+
+                    </div>
+
+                    <button type="button" class="quitar">
+                        Quitar
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- CARRITO VACÍO -->
+
+            <p id="carrito-vacio" hidden aria-live="polite">
+                Tu carrito está vacío.
+            </p>
+
+            <a href="tienda.html" class="seguir-comprando">
+                Seguir comprando
+            </a>
+
+        </section>
+
+
+        <!-- RESUMEN DEL PEDIDO -->
+
+        <aside class="orden">
+
+            <h2>Resumen del pedido</h2>
+
+
+            <!-- CÓDIGO PROMOCIONAL -->
+
+            <form id="formulario-promocion">
+
+                <input type="text"
+                    id="codigo-promocional"
+                    placeholder="Código promocional"
+                    aria-label="Código promocional">
+
+                <button type="submit" class="aplicar-codigo">
+                    Aplicar
+                </button>
+
+                <p id="mensaje-promocion" role="status"></p>
+
+            </form>
+
+
+            <!-- IMPORTES -->
+
+            <dl class="resumen">
+
+                <dt>Subtotal</dt>
+                <dd id="subtotal-carrito">34 €</dd>
+
+                <dt>Descuento</dt>
+                <dd id="descuento-carrito">0 €</dd>
+
+                <dt>Envío</dt>
+                <dd id="envio-carrito">Por calcular</dd>
+
+            </dl>
+
+            <p class="total">
+                <strong>Total</strong>
+                <strong id="total-carrito">34 €</strong>
+            </p>
+
+            <a href="checkout.html" class="boton-pago">
+                Continuar el pago
+            </a>
+
+        </aside>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <section class="newsletter">
+
+            <h2>Suscríbete a nuestro<br>newsletter.</h2>
+
+            <form class="formulario-newsletter">
+
+                <label for="correo">
+                    Recibe novedades, lanzamientos y promociones exclusivas.
+                </label>
+
+                <div class="campo-newsletter">
+
+                    <input type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="Correo electrónico"
+                        required>
+
+                    <button type="submit">
+                        Suscribirme
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <p class="copyright">
+            © 2026 GOLDEN. Todos los derechos reservados.
         </p>
 
-         <a href="tienda.html" class="seguir-comprando">
-         Seguir comprando
-         </a>
-    </section>
-    <!-- RESUMEN DEL PEDIDO -->
-    <aside class="orden">
-        <h2>Resumen del pedido</h2>
-        <input type="text" placeholder="Código promocional"
-        aria-label="Código promocional">
-        <dl class="resumen">
-            <dt>Subtotal</dt>
-            <dd id="subtotal-carrito">34 €</dd>
-            <dt>Descuento</dt>
-            <dd>0 €</dd>
-            <dt>Envío</dt>
-            <dd id="envio-carrito">Por calcular</dd>
-        </dl>
-        <p class="total">
-            <strong>Total</strong>
-            <strong id="total-carrito">34 €</strong>
-        </p>
-        <a href="checkout.html" class="boton-pago">
-            Continuar el pago
-        </a>
-    </aside>
-</main>
-<footer>
-    <section class="newsletter">
-        <h2>Suscríbete a nuestro<br>newsletter.</h2>
-        <form class="formulario-newsletter"="return false;">
-            <label for="correo">
-                Recibe novedades, lanzamientos y promociones exclusivas.
-            </label>
-            <div class="campo-newsletter">
-                <input type="email" id="correo" name="correo"
-                    placeholder="Correo electrónico" required>
-                <button type="submit">Suscribirme</button>
-            </div>
-        </form>
-    </section>
-    <p class="copyright">
-        © 2026 GOLDEN. Todos los derechos reservados.
-    </p>
-</footer>
+    </footer>
+
 </body>
 </html>

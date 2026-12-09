@@ -1,8 +1,11 @@
 (() => {
     "use strict";
 
+    // 01. ELEMENTOS DEL CARRITO
+
     const productos = document.querySelectorAll(".producto-carrito");
     const subtotalCarrito = document.querySelector("#subtotal-carrito");
+    const descuentoCarrito = document.querySelector("#descuento-carrito");
     const envioCarrito = document.querySelector("#envio-carrito");
     const totalCarrito = document.querySelector("#total-carrito");
     const carritoVacio = document.querySelector("#carrito-vacio");
@@ -10,7 +13,12 @@
     const subtitulo = document.querySelector(".lista-carrito .subtitulo");
     const contadorBolsa = document.querySelector(".iconos > span");
 
-    // RECUPERAR CARRITO GUARDADO
+    const formularioPromocion = document.querySelector("#formulario-promocion");
+    const codigoPromocional = document.querySelector("#codigo-promocional");
+    const mensajePromocion = document.querySelector("#mensaje-promocion");
+
+
+    // 02. RECUPERAR DATOS GUARDADOS
 
     const carrito = JSON.parse(
         localStorage.getItem("golden-carrito")
@@ -19,23 +27,63 @@
         beauty: 1
     };
 
-    // ACTUALIZAR RESUMEN
+    let descuentoActivo =
+        localStorage.getItem("golden-promocion") === "GOLDEN10";
+
+
+    // 03. FORMATO DE PRECIOS
+
+    function formatoPrecio(precio) {
+
+        return precio.toLocaleString("es-ES", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }) + " €";
+
+    }
+
+
+    // 04. ACTUALIZAR RESUMEN
 
     function actualizarResumen() {
+
         let subtotal = 0;
         let unidades = 0;
 
         productos.forEach(producto => {
+
             const id = producto.dataset.id;
             const precio = Number(producto.dataset.precio);
             const cantidad = carrito[id] || 0;
 
             subtotal += precio * cantidad;
             unidades += cantidad;
+
         });
 
-        subtotalCarrito.textContent = `${subtotal} €`;
-        totalCarrito.textContent = `${subtotal} €`;
+        if (unidades === 0) {
+
+            descuentoActivo = false;
+            localStorage.removeItem("golden-promocion");
+
+            codigoPromocional.value = "";
+            mensajePromocion.textContent = "";
+
+        }
+
+        const descuento = descuentoActivo
+            ? Math.round(subtotal * 10) / 100
+            : 0;
+
+        const total = subtotal - descuento;
+
+        subtotalCarrito.textContent = formatoPrecio(subtotal);
+
+        descuentoCarrito.textContent = descuento > 0
+            ? "−" + formatoPrecio(descuento)
+            : formatoPrecio(0);
+
+        totalCarrito.textContent = formatoPrecio(total);
 
         envioCarrito.textContent = unidades === 0
             ? "—"
@@ -54,9 +102,62 @@
             "golden-carrito",
             JSON.stringify(carrito)
         );
+
     }
 
-    // CANTIDADES Y ELIMINACIÓN
+
+    // 05. CÓDIGO PROMOCIONAL
+
+    if (formularioPromocion && codigoPromocional && mensajePromocion) {
+
+        if (descuentoActivo) {
+
+            codigoPromocional.value = "GOLDEN10";
+
+            mensajePromocion.textContent =
+                "Descuento del 10 % aplicado.";
+
+        }
+
+        formularioPromocion.addEventListener("submit", evento => {
+
+            evento.preventDefault();
+
+            const codigo = codigoPromocional.value
+                .trim()
+                .toUpperCase();
+
+            if (codigo === "GOLDEN10") {
+
+                descuentoActivo = true;
+
+                localStorage.setItem(
+                    "golden-promocion",
+                    "GOLDEN10"
+                );
+
+                mensajePromocion.textContent =
+                    "Descuento del 10 % aplicado.";
+
+            } else {
+
+                descuentoActivo = false;
+
+                localStorage.removeItem("golden-promocion");
+
+                mensajePromocion.textContent = codigo
+                    ? "Código promocional no válido."
+                    : "Descuento eliminado.";
+
+            }
+
+            actualizarResumen();
+
+        });
+    }
+
+
+    // 06. CANTIDADES Y ELIMINACIÓN
 
     productos.forEach(producto => {
 
@@ -68,38 +169,53 @@
         const quitar = producto.querySelector(".quitar");
 
         function actualizarProducto() {
+
             const cantidad = carrito[id] || 0;
 
             contador.textContent = cantidad;
-            importe.textContent = `${cantidad * precio} €`;
+            importe.textContent = formatoPrecio(cantidad * precio);
+
             botones[0].disabled = cantidad <= 1;
 
             if (cantidad === 0) {
                 producto.remove();
             }
+
         }
 
         botones[0].addEventListener("click", () => {
+
             if (carrito[id] > 1) {
+
                 carrito[id]--;
+
                 actualizarProducto();
                 actualizarResumen();
+
             }
+
         });
 
         botones[1].addEventListener("click", () => {
+
             carrito[id]++;
+
             actualizarProducto();
             actualizarResumen();
+
         });
 
         quitar.addEventListener("click", () => {
+
             carrito[id] = 0;
+
             actualizarProducto();
             actualizarResumen();
+
         });
 
         actualizarProducto();
+
     });
 
     actualizarResumen();

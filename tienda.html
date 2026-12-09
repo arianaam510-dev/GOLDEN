@@ -8,10 +8,11 @@
     <link rel="stylesheet" href="css/tienda.css">
     <link rel="stylesheet" href="css/main.css">
     <script src="js/interacciones.js" defer></script>
-    <script src="js/checkout.js" defer></script>
+    <script src="js/favoritos.js" defer></script>
     <script src="js/contador.js" defer></script>
     <script src="js/newsletter.js" defer></script>
     
+ 
 </head>
 <body>
   <header>
@@ -22,7 +23,12 @@
         <a href="Index.html" class="logo">
             <img src="img/Logo golden.png" alt="Golden">
         </a>
-        <div class="menu">
+        <button class="menu-toggle" type="button"
+    aria-expanded="false"
+    aria-controls="menu-principal"
+    aria-label="Menú">☰</button>
+
+<div class="menu" id="menu-principal">
             <a href="Index.html">Home</a>
             <a href="tienda.html">Tienda</a>
         </div>
@@ -30,8 +36,9 @@
             <img src="img/Search.svg" alt="">
             <input type="search" placeholder="Buscar" aria-label="Buscar">
         </div>
-        <div class="iconos">
+       <a href="tienda.html?favoritos=true" aria-label="Ver favoritos">
             <img src="img/Favorites Icon.svg" alt="Favoritos">
+</a>
             <a href="carrito.html">
                 <img src="img/bolsa.svg" alt="Carrito">
             </a>
@@ -71,15 +78,27 @@
 </aside>
 
     <div class="productos">
+        <p id="sin-resultados" role="status" hidden>
+    No encontramos productos que coincidan con tu búsqueda.
+</p>
 
-   <article class="producto"
+  <article class="producto"
     data-categoria="limpiadores"
     data-marca="cosrx">
-        <img src="img/producto-cosrx.jpg" alt="Limpiador COSRX">
-        <h3>COSRX - Gel Limpiador Low pH Good Morning</h3>
-        <p>12 €</p>
-    </article>
 
+    <button class="boton-favorito"
+        type="button"
+        data-favorito="cosrx-low-ph"
+        aria-label="Favorito: limpiador COSRX"
+        aria-pressed="false">♡</button>
+
+    <img src="img/producto-cosrx.jpg" alt="Limpiador COSRX">
+
+    <h3>COSRX - Gel Limpiador Low pH Good Morning</h3>
+
+    <p>12 €</p>
+
+</article>
     <article class="producto"
     data-categoria="limpiadores"
     data-marca="skin1004">
@@ -116,10 +135,11 @@
         <img src="img/producto-mixsoon.jpg" alt="Limpiador mixsoon">
         <h3>mixsoon - Espuma Limpiadora Centella</h3>
         <p>11 €</p>
-    </article>
+   </article>
+        </div>
+    </div>
     </section>
-    </main>
-    </section>
+</main>
 <footer>
     <section class="newsletter">
         <h2>Suscríbete a nuestro<br>newsletter.</h2>

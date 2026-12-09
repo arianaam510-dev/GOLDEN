@@ -192,3 +192,85 @@ body {
     color: white;
     border: 0;
 }
+/* PEC 5: CÓDIGO PROMOCIONAL */
+
+.aplicar-codigo {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #405647;
+    border-radius: 8px;
+    background: transparent;
+    color: #405647;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.aplicar-codigo:hover {
+    background: #405647;
+    color: white;
+}
+#mensaje-promocion {
+    font-size: 13px;
+    color: #405647;
+    margin-top: 10px;
+}
+/* CÓDIGO PROMOCIONAL */
+
+#formulario-promocion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formulario-promocion .aplicar-codigo {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #405647;
+    border-radius: 8px;
+    color: #405647;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#formulario-promocion .aplicar-codigo:hover {
+    background: #405647;
+    color: white;
+}
+
+#mensaje-promocion {
+    font-size: 13px;
+    color: #405647;
+}
+/* CÓDIGO PROMOCIONAL */
+
+#formulario-promocion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.aplicar-codigo {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #405647;
+    border-radius: 8px;
+    color: #405647;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.aplicar-codigo:hover {
+    background: #405647;
+    color: white;
+}
+
+#mensaje-promocion {
+    font-size: 13px;
+    color: #405647;
+}

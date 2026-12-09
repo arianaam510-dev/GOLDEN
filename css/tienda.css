@@ -3,67 +3,142 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
     background-color: #F8F5ED;
     font-family: 'Manrope', sans-serif;
 }
+
+
 /* PÁGINA TIENDA */
+
 .tienda {
     padding: 30px 10%;
 }
+
 .tienda h1 {
     font-size: 32px;
     margin-bottom: 10px;
 }
+
 .tienda p {
-    color: #999;
+    color: #666;
     font-size: 16px;
     max-width: 500px;
 }
+
 .catalogo {
     display: flex;
     gap: 30px;
     margin-top: 60px;
 }
+
+
 /* FILTROS */
 
 .filtros h2 {
     font-size: 20px;
 }
+
 .filtros h3 {
     font-size: 14px;
     margin: 25px 0 15px;
 }
+
 .filtros label {
     display: block;
     font-size: 13px;
     margin-bottom: 10px;
 }
+
+
 /* PRODUCTOS */
-/*PEC 5: Galería interactiva y ampliación de imágenes */
+
 .productos {
     width: 75%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px 15px;
 }
+
+.producto {
+    position: relative;
+    min-width: 0;
+}
+
 .producto img {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 15px;
 }
+
 .producto h3 {
     font-size: 15px;
     font-weight: 600;
     line-height: 1.4;
     margin-top: 12px;
 }
+
 .producto p {
     font-size: 14px;
 }
+
 .producto a {
     display: block;
     color: black;
     text-decoration: none;
+}
+
+
+/* PEC 5: BUSCADOR Y FILTROS */
+
+#sin-resultados {
+    grid-column: 1 / -1;
+    text-align: center;
+    max-width: none;
+    padding: 40px 20px;
+    color: #405647;
+}
+
+.productos .producto[hidden],
+#sin-resultados[hidden] {
+    display: none;
+}
+
+
+/* PEC 5: FAVORITOS GOLDEN */
+
+.productos .boton-favorito {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #E2E5DA;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: #405647;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    z-index: 1;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.productos .boton-favorito:hover {
+    background-color: #E2E5DA;
+}
+
+.productos .boton-favorito.activo {
+    background-color: #405647;
+    color: #FFFFFF;
+}
+
+.productos .boton-favorito:focus-visible {
+    outline: 2px solid #405647;
+    outline-offset: 3px;
 }

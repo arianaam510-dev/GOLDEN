@@ -437,3 +437,19 @@ body {
     font-size: 13px;
     margin-bottom: 10px;
 }
+.navegacion .iconos {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    width: auto;
+    flex: 0 0 auto;
+}
+
+.navegacion .iconos > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    flex: 0 0 auto;
+}

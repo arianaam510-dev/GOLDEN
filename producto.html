@@ -7,153 +7,252 @@
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/producto.css">
     <link rel="stylesheet" href="css/main.css">
+
     <script src="js/interacciones.js" defer></script>
     <script src="js/lightbox.js" defer></script>
     <script src="js/cantidad.js" defer></script>
     <script src="js/acordeones.js" defer></script>
     <script src="js/newsletter.js" defer></script>
-</head>
+    <script src="js/contador.js" defer></script>
+    <script src="js/interacciones.js" defer></script>
+    <script src="js/favoritos.js" defer></script>
+
 <body>
+
+    <!-- CABECERA -->
+
     <header>
-    <p class="barra-verde">
-        Envío gratuito en pedidos desde 20 €
-    </p>
+        <p class="barra-verde">
+            Envío gratuito en pedidos desde 20 €
+        </p>
 
-    <nav class="navegacion">
-        <a href="Index.html" class="logo">
-            <img src="img/Logo golden.png" alt="Golden">
-        </a>
+        <nav class="navegacion">
 
-        <button class="menu-toggle" type="button"
-            aria-expanded="false"
-            aria-controls="menu-principal"
-            aria-label="Menú">☰</button>
-
-        <div class="menu" id="menu-principal">
-            <a href="Index.html">Home</a>
-            <a href="tienda.html">Tienda</a>
-        </div>
-
-        <div class="buscador">
-            <img src="img/Search.svg" alt="">
-            <input type="search" placeholder="Buscar" aria-label="Buscar">
-        </div>
-
-        <div class="iconos">
-            <img src="img/Favorites Icon.svg" alt="Favoritos">
-            <a href="carrito.html">
-                <img src="img/bolsa.svg" alt="Carrito">
+            <a href="Index.html" class="logo">
+                <img src="img/Logo golden.png" alt="Golden">
             </a>
-            <span>2</span>
-        </div>
-    </nav>
-</header>
-<!-- PRODUCTO -->
+
+            <button class="menu-toggle" type="button"
+                aria-expanded="false"
+                aria-controls="menu-principal"
+                aria-label="Menú">☰</button>
+
+            <div class="menu" id="menu-principal">
+                <a href="Index.html">Home</a>
+                <a href="tienda.html">Tienda</a>
+            </div>
+
+            <div class="buscador">
+                <img src="img/Search.svg" alt="">
+                <input type="search" placeholder="Buscar" aria-label="Buscar">
+            </div>
+
+            <div class="iconos">
+                <a href="tienda.html?favoritos=true" aria-label="Ver favoritos">
+                   <img src="img/Favorites Icon.svg" alt="Favoritos">
+</a>
+
+                <a href="carrito.html">
+                    <img src="img/bolsa.svg" alt="Carrito">
+                </a>
+
+                <span>2</span>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- PRODUCTO -->
+
     <main class="pagina-producto">
+
         <nav class="ruta-producto" aria-label="Ruta de navegación">
             <a href="tienda.html">Tienda</a> / Limpiadores / Anua
         </nav>
+
         <article class="ficha-producto">
+
             <!-- GALERÍA -->
+
             <div class="galeria">
+
                 <div class="miniaturas">
+
                     <button type="button" aria-pressed="true">
                         <img src="img/producto-anua.jpg" alt="Limpiador Anua">
                     </button>
+
                     <button type="button" aria-pressed="false">
                         <img src="img/aplicacion.jpg" alt="Aplicación del producto">
                     </button>
+
                     <button type="button" aria-pressed="false">
                         <img src="img/textura.jpg" alt="Textura del producto">
                     </button>
+
                     <button type="button" aria-pressed="false">
                         <img src="img/montaje.jpg" alt="Detalle del producto">
                     </button>
+
                 </div>
+
                 <figure class="imagen-principal">
-    <button type="button" class="abrir-lightbox" aria-label="Ampliar fotografía" aria-haspopup="dialog">
-        <img id="foto-principal" src="img/producto-anua.jpg" alt="Limpiador Anua">
-    </button>
-</figure>
+
+                    <button type="button"
+                        class="abrir-lightbox"
+                        aria-label="Ampliar fotografía"
+                        aria-haspopup="dialog">
+
+                        <img id="foto-principal"
+                            src="img/producto-anua.jpg"
+                            alt="Limpiador Anua">
+
+                    </button>
+
+                </figure>
+
             </div>
- <!-- INFORMACIÓN -->
+
+
+            <!-- INFORMACIÓN DEL PRODUCTO -->
+
             <section class="detalle-producto">
+
                 <header class="cabecera-detalle">
+
                     <p class="marca-producto">Anua</p>
+
                     <div class="acciones">
-                        <button type="button" aria-label="Favoritos">
-                            <img src="img/Favorites Icon.svg" alt="">
-                        </button>
-                        <button type="button" aria-label="Compartir">↗</button>
+
+                        <button class="boton-favorito"
+                            type="button"
+                            data-favorito="anua"
+                            aria-label="Guardar Anua en favoritos"
+                            aria-pressed="false">♡</button>
+
+                        <button type="button"
+                            aria-label="Compartir">↗</button>
+
                     </div>
+
                 </header>
+
                 <h1>Espuma Limpiadora Heartleaf Quercetinol Pore</h1>
+
                 <p class="precio-producto">19 €</p>
+
                 <p class="descripcion-producto">
                     Una espuma limpiadora formulada con extracto
                     de heartleaf y BHA que purifica los poros
                     respetando el equilibrio de hidratación de la piel.
                 </p>
+
                 <p class="caracteristicas">
                     <span>Heartleaf</span>
                     <span>BHA</span>
                     <span>150 ml</span>
                 </p>
-                <!-- PEC 5: SELECTOR DE CANTIDAD -->
+
+
+                <!-- SELECTOR DE CANTIDAD -->
+
                 <div class="opciones">
+
                     <p>Cantidad</p>
-                   <div class="cantidad">
-                        <button id="restar-cantidad" type="button" aria-label="Disminuir cantidad">−</button>
-                        <span id="cantidad-producto" aria-live="polite">1</span>
-                        <button id="sumar-cantidad" type="button" aria-label="Aumentar cantidad">+</button>
+
+                    <div class="cantidad">
+
+                        <button id="restar-cantidad"
+                            type="button"
+                            aria-label="Disminuir cantidad">−</button>
+
+                        <span id="cantidad-producto"
+                            aria-live="polite">1</span>
+
+                        <button id="sumar-cantidad"
+                            type="button"
+                            aria-label="Aumentar cantidad">+</button>
+
+                    </div>
+
                 </div>
-                </div>
+
                 <a href="carrito.html" class="boton-carro">
                     Añadir al carro — 19 €
                 </a>
+
+
                 <!-- ACORDEONES -->
+
                 <details>
                     <summary>Beneficios</summary>
                     <p>Ayuda a eliminar las impurezas y el exceso de sebo.</p>
                 </details>
+
                 <details>
                     <summary>Modo de uso</summary>
                     <p>Aplicar sobre el rostro húmedo, masajear suavemente y aclarar con agua.</p>
                 </details>
+
                 <details>
                     <summary>Ingredientes destacados</summary>
                     <p>Extracto de heartleaf y BHA.</p>
                 </details>
-            </section>
-        </article>
-    </main>
-    <!-- FOOTER -->
-        </section>
-    <footer>
-    <section class="newsletter">
-        <h2>Suscríbete a nuestro<br>newsletter.</h2>
-        <form class="formulario-newsletter"="return false;">
-            <label for="correo">
-                Recibe novedades, lanzamientos y promociones exclusivas.
-            </label>
-            <div class="campo-newsletter">
-                <input type="email" id="correo" name="correo"
-                    placeholder="Correo electrónico" required>
-                <button type="submit">Suscribirme</button>
-            </div>
-        </form>
-    </section>
-    <p class="copyright">
-        © 2026 GOLDEN. Todos los derechos reservados.
-    </p>
-    </main>
-</footer>
-  <!-- LIGHTBOX DE PRODUCTO -->
 
-<dialog id="lightbox" aria-label="Fotografía ampliada">
-    <button type="button" class="cerrar-lightbox" aria-label="Cerrar imagen">
-        ×
-    </button>
-</dialog>
+            </section>
+
+        </article>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <section class="newsletter">
+
+            <h2>Suscríbete a nuestro<br>newsletter.</h2>
+
+            <form class="formulario-newsletter">
+
+                <label for="correo">
+                    Recibe novedades, lanzamientos y promociones exclusivas.
+                </label>
+
+                <div class="campo-newsletter">
+
+                    <input type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="Correo electrónico"
+                        required>
+
+                    <button type="submit">Suscribirme</button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <p class="copyright">
+            © 2026 GOLDEN. Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+
+    <!-- LIGHTBOX DE PRODUCTO -->
+
+    <dialog id="lightbox" aria-label="Fotografía ampliada">
+
+        <button type="button"
+            class="cerrar-lightbox"
+            aria-label="Cerrar imagen">×</button>
+
+    </dialog>
+
 </body>
 </html>

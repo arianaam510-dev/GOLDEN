@@ -37,33 +37,40 @@ Se mantiene la identidad visual, la paleta cromática, la tipografía Manrope y 
 | Interacción | Página | Funcionamiento |
 | --- | --- | --- |
 | Menú hamburguesa | Navegación | Permite mostrar y ocultar el menú en dispositivos móviles. |
-| Slider | Home | Permite cambiar entre tres banners mediante flechas e indicadores. |
+| Slider | Home | Permite cambiar entre tres banners mediante flechas e indicadores, actualizando las imágenes y los textos. |
 | Filtros desplegables | Tienda | Permite mostrar y ocultar el panel de filtros en móvil. |
 | Filtrado de productos | Tienda | Filtra los productos según la categoría y marca seleccionadas. |
+| Buscador global | Navegación y Tienda | Permite buscar productos por nombre o marca desde las diferentes páginas. |
+| Mensaje sin resultados | Tienda | Informa al usuario cuando no existen productos que coincidan con su búsqueda. |
+| Sistema de favoritos | Tienda y Producto | Permite guardar y eliminar productos favoritos mediante LocalStorage. |
+| Consulta de favoritos | Navegación y Tienda | Muestra los productos guardados al pulsar el corazón de la cabecera. |
 | Galería de imágenes | Producto | Cambia la imagen principal al seleccionar una miniatura. |
 | Lightbox | Producto | Permite ampliar la fotografía del producto. |
 | Acordeones | Producto | Muestra y oculta los apartados de información. |
 | Selector de cantidad | Producto | Modifica las unidades y actualiza el precio. |
 | Añadir al carrito | Producto | Almacena las unidades seleccionadas mediante LocalStorage. |
 | Gestión del carrito | Carrito | Permite modificar cantidades y eliminar productos. |
-| Resumen dinámico | Carrito | Actualiza los precios, subtotal y total de compra. |
-| Contador de productos | Header | Muestra las unidades almacenadas en el carrito. |
-| Resumen de compra | Checkout | Recupera los productos y cantidades almacenados. |
-| Confirmación de pedido | Checkout | Muestra una ventana de confirmación tras validar el formulario. |
-| Newsletter | Footer | Valida el correo electrónico y muestra un mensaje de suscripción simulada. |
+| Resumen dinámico | Carrito | Actualiza los precios, subtotal, descuento y total de compra. |
+| Contador de productos | Cabecera | Muestra las unidades almacenadas en el carrito. |
+| Código promocional | Carrito | Valida el código GOLDEN10 y aplica un descuento del 10 %. |
+| Resumen de compra | Checkout | Recupera los productos, cantidades y descuento almacenados. |
+| Validación de formularios | Checkout | Comprueba los campos obligatorios y evita finalizar una compra con el carrito vacío. |
+| Confirmación de pedido | Checkout | Muestra una ventana de confirmación y elimina los productos y la promoción del carrito. |
+| Newsletter | Footer | Valida el correo electrónico y muestra un mensaje de suscripción. |
 
 ## Organización de JavaScript
 
 El código JavaScript se encuentra separado del HTML en archivos externos, organizados según su funcionalidad.
 
-- interacciones.js: menú responsive, slider, filtros y galería.
+- interacciones.js: menú responsive, slider, filtros, buscador y galería.
 - lightbox.js: ampliación de fotografías.
 - acordeones.js: información desplegable del producto.
 - cantidad.js: selección de unidades y actualización del precio.
-- carrito.js: gestión de productos y cálculo de importes.
-- checkout.js: resumen y confirmación de compra.
+- carrito.js: gestión de productos, código promocional y cálculo de importes.
+- checkout.js: resumen de compra, recuperación del descuento y confirmación del pedido.
 - contador.js: contador de productos del carrito.
 - newsletter.js: gestión del formulario de suscripción.
+- favoritos.js: gestión y almacenamiento de productos favoritos.
 
 Durante el desarrollo se han utilizado conceptos trabajados en clase:
 
@@ -75,23 +82,53 @@ Durante el desarrollo se han utilizado conceptos trabajados en clase:
 - Arrays.
 - Manipulación de clases.
 - Actualización dinámica del contenido.
+- Creación dinámica de elementos HTML.
 - Almacenamiento local.
 - Validación de formularios.
+- Funciones autoejecutables (IIFE).
+- Modo estricto de JavaScript.
+
+Las interacciones se gestionan mediante archivos externos y eventos con addEventListener, evitando incorporar eventos JavaScript directamente en las etiquetas HTML.
 
 ## Bloques completados respecto a la PEC 4
 
-- Slider del banner principal.
-- Filtros interactivos del catálogo.
-- Galería de imágenes del producto.
-- Lightbox y acordeones.
-- Selector de cantidades.
-- Gestión dinámica del carrito.
-- Contador de productos.
-- Formulario de checkout.
-- Ventana de confirmación de pedido.
-- Formulario de newsletter.
+Se han desarrollado los siguientes bloques interactivos pendientes de la entrega anterior:
+
+1. Slider del banner principal.
+2. Filtros y buscador de productos.
+3. Sistema de favoritos.
+4. Selector de cantidades, gestión del carrito, contador y actualización de precios.
+5. Aplicación del código promocional.
+6. Formulario de checkout y proceso de compra.
+7. Formulario de newsletter.
+
+Además, se han incorporado la galería interactiva, el lightbox, los acordeones y los mensajes de respuesta al usuario.
 
 También se ha trabajado en la adaptación responsive de las páginas y en la organización del código.
+
+## Almacenamiento local
+
+Se utiliza LocalStorage para conservar determinada información durante la navegación:
+
+- golden-carrito: productos y cantidades seleccionadas.
+- golden-favoritos: productos guardados como favoritos.
+- golden-promocion: código promocional aplicado al pedido.
+
+Esto permite mantener la información al cambiar de página o recargar el navegador.
+
+Al finalizar la compra, se vacía el carrito y se elimina el código promocional aplicado.
+
+## Código promocional
+
+Para comprobar el funcionamiento del sistema de descuentos se ha incorporado el código:
+
+**GOLDEN10**
+
+Este código aplica un descuento del 10 % sobre el subtotal del pedido.
+
+El descuento se recalcula al modificar las cantidades del carrito y se conserva al pasar al checkout.
+
+Si el usuario introduce un código incorrecto, se muestra un mensaje informativo.
 
 ## Diseño responsive
 
@@ -99,18 +136,30 @@ La web utiliza Flexbox, CSS Grid y media queries para adaptar su estructura a di
 
 Se mantiene la identidad visual del proyecto tanto en escritorio como en dispositivos móviles, reorganizando los elementos según el espacio disponible.
 
+Las interacciones se han integrado respetando la paleta cromática, la tipografía y los componentes visuales de GOLDEN.
+
 ## Flujo de navegación y compra
 
 ```mermaid
 flowchart TD
     A[Home] --> B[Tienda]
-    B --> C[Producto]
-    C --> D[Seleccionar cantidad]
-    D --> E[Carrito]
-    E --> F[Checkout]
-    F --> G[Confirmación del pedido]
-    G --> A
-    E --> B
+    A --> C[Buscador global]
+    C --> B
+    B --> D[Ficha de producto]
+    B --> E[Guardar favoritos]
+    D --> E
+    E --> F[Mis favoritos]
+    F --> B
+    D --> G[Seleccionar cantidad]
+    G --> H[Carrito]
+    H --> I[Aplicar código promocional]
+    I --> H
+    H --> J[Checkout]
+    J --> K{Formulario válido y carrito con productos}
+    K -->|No| J
+    K -->|Sí| L[Confirmación del pedido]
+    L --> M[Vaciar carrito y eliminar promoción]
+    M --> A
 ```
 
 ## Estructura del proyecto
@@ -136,17 +185,25 @@ Abrir en el navegador:
 
 http://localhost:8000/Index.html
 
+Para comprobar las funcionalidades del carrito, los favoritos y el código promocional, se recomienda navegar mediante el servidor local.
+
+## Diseño de referencia
+
+[Diseño de GOLDEN en Figma](https://www.figma.com/design/WqtKEZPokvGzIDdZXVrjK9/Ecommerce-Golden?node-id=29-312)
+
 ## Conclusiones
 
 El desarrollo de la PEC 5 ha permitido transformar la maquetación estática de la PEC 4 en una experiencia interactiva, aplicando los conocimientos adquiridos sobre JavaScript y manipulación del DOM.
 
-Las interacciones incorporadas buscan mejorar la navegación, facilitar la consulta de productos y simular el proceso de compra de una tienda online.
+Las interacciones incorporadas buscan mejorar la navegación, facilitar la búsqueda y selección de productos, personalizar la experiencia mediante favoritos y representar el proceso de compra de una tienda online.
+
+Durante el desarrollo se han realizado pruebas en el navegador y correcciones relacionadas con la estructura HTML, los estilos y la conexión entre las diferentes funcionalidades.
 
 ## Alcance del proyecto
 
-GOLDEN. es un prototipo académico de comercio electrónico. El proceso de compra y la suscripción al newsletter son simulaciones y no realizan transacciones reales.
+GOLDEN. es un prototipo académico de comercio electrónico desarrollado mediante tecnologías front-end.
 
-El buscador, los favoritos y el código promocional quedan como posibilidades de desarrollo futuro.
+El proceso de compra, el código promocional y la suscripción al newsletter tienen una finalidad demostrativa. No se realizan transacciones, cobros ni suscripciones reales.
 
 ## Autora
 

@@ -170,3 +170,12 @@ body {
         transform: none;
     }
 }
+.acciones .boton-favorito {
+    font-size: 28px;
+    color: #242218;
+    cursor: pointer;
+}
+
+.acciones .boton-favorito.activo {
+    color: #405647;
+}
