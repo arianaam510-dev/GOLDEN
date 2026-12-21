@@ -26,7 +26,7 @@ Se mantiene la identidad visual, la paleta cromática, la tipografía Manrope y 
 
 | Página | Archivo |
 | --- | --- |
-| Home | Index.html |
+| Home | index.html |
 | Tienda | tienda.html |
 | Producto | producto.html |
 | Carrito | carrito.html |
@@ -183,7 +183,7 @@ python3 -m http.server 8000
 
 Abrir en el navegador:
 
-http://localhost:8000/Index.html
+http://localhost:8000/index.html
 
 Para comprobar las funcionalidades del carrito, los favoritos y el código promocional, se recomienda navegar mediante el servidor local.
 

@@ -117,7 +117,7 @@
             confirmacion.showModal();
 
             confirmacion.addEventListener("close", () => {
-                window.location.href = "Index.html";
+                window.location.href = "index.html";
             }, { once: true });
 
         });
