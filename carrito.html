@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Golden - Carrito</title>
+    <!-- SEO: descripción de la página, revisada con ayuda de ChatGPT. -->
+    <meta name="description" content="Revisa tu selección de cosmética coreana, modifica cantidades y consulta el resumen de tu carrito GOLDEN.">
 
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/carrito.css">
@@ -16,6 +18,7 @@
 </head>
 
 <body>
+    <!-- Optimización de imágenes con apoyo de ChatGPT: picture, WebP y dimensiones, conservando el archivo original como alternativa. -->
 
     <!-- CABECERA -->
 
@@ -28,7 +31,7 @@
         <nav class="navegacion">
 
             <a href="index.html" class="logo">
-                <img src="img/Logo golden.png" alt="Golden">
+                <img src="img/Logo golden.png" alt="Golden" width="458" height="82">
             </a>
 
             <button class="menu-toggle"
@@ -86,8 +89,11 @@
                 data-id="anua"
                 data-precio="19">
 
-                <img src="img/producto-anua.jpg"
-                    alt="Limpiador Anua">
+                <picture>
+                    <source srcset="img/producto-anua.webp" type="image/webp">
+                    <img src="img/producto-anua.jpg"
+                    alt="Limpiador Anua" loading="lazy" width="2734" height="2614">
+                </picture>
 
                 <div class="datos-producto">
 
@@ -130,8 +136,11 @@
                 data-id="beauty"
                 data-precio="15">
 
-                <img src="img/Beauty of Joseon - Relief Sun- Rice +  Niacinamide.jpg"
-                    alt="Protector solar Beauty of Joseon">
+                <picture>
+                    <source srcset="img/Beauty%20of%20Joseon%20-%20Relief%20Sun-%20Rice%20%2B%20%20Niacinamide.webp" type="image/webp">
+                    <img src="img/Beauty of Joseon - Relief Sun- Rice +  Niacinamide.jpg"
+                    alt="Protector solar Beauty of Joseon" loading="lazy" width="750" height="750">
+                </picture>
 
                 <div class="datos-producto">
 

@@ -49,6 +49,7 @@ body {
 }
 .miniaturas img {
     width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     display: block;
@@ -59,6 +60,7 @@ body {
 }
 .imagen-principal img {
     width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
     object-fit: contain;
     display: block;
@@ -179,3 +181,4 @@ body {
 .acciones .boton-favorito.activo {
     color: #405647;
 }
+/* height: auto mantiene la proporción CSS tras añadir dimensiones HTML (apoyo de ChatGPT). */

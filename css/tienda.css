@@ -68,6 +68,7 @@ body {
 
 .producto img {
     width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 15px;
@@ -142,3 +143,4 @@ body {
     outline: 2px solid #405647;
     outline-offset: 3px;
 }
+/* height: auto mantiene la proporción CSS tras añadir dimensiones HTML (apoyo de ChatGPT). */

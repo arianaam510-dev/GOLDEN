@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Golden</title>
+    <title>GOLDEN - Tienda de cosmética coreana</title>
+    <!-- SEO: descripción de la página, revisada con ayuda de ChatGPT. -->
+    <meta name="description" content="Explora el catálogo GOLDEN de cosmética coreana. Encuentra tus productos favoritos y filtra por categoría o marca.">
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/tienda.css">
     <link rel="stylesheet" href="css/main.css">
@@ -15,13 +17,14 @@
  
 </head>
 <body>
+    <!-- Optimización de imágenes con apoyo de ChatGPT: picture, WebP y dimensiones, conservando el archivo original como alternativa. -->
   <header>
     <p class="barra-verde" style="color: white;">
         Envío gratuito en pedidos desde 20 €
     </p>
     <nav class="navegacion">
         <a href="index.html" class="logo">
-            <img src="img/Logo golden.png" alt="Golden">
+            <img src="img/Logo golden.png" alt="Golden" width="458" height="82">
         </a>
         <button class="menu-toggle" type="button"
     aria-expanded="false"
@@ -93,7 +96,10 @@
         aria-label="Favorito: limpiador COSRX"
         aria-pressed="false">♡</button>
 
-    <img src="img/producto-cosrx.jpg" alt="Limpiador COSRX">
+    <picture>
+        <source srcset="img/producto-cosrx.webp" type="image/webp">
+        <img src="img/producto-cosrx.jpg" alt="Limpiador COSRX" loading="lazy" width="265" height="265">
+    </picture>
 
     <h3>COSRX - Gel Limpiador Low pH Good Morning</h3>
 
@@ -103,7 +109,10 @@
     <article class="producto"
     data-categoria="limpiadores"
     data-marca="skin1004">
-        <img src="img/producto-skin1004.jpg" alt="Limpiador SKIN1004">
+        <picture>
+            <source srcset="img/producto-skin1004.webp" type="image/webp">
+            <img src="img/producto-skin1004.jpg" alt="Limpiador SKIN1004" loading="lazy" width="265" height="265">
+        </picture>
         <h3>SKIN1004 - Espuma Limpiadora Madagascar</h3>
         <p>10 €</p>
     </article>
@@ -111,7 +120,10 @@
     data-categoria="limpiadores"
     data-marca="anua">
     <a href="producto.html">
-        <img src="img/producto-anua.jpg" alt="Anua">
+        <picture>
+            <source srcset="img/producto-anua.webp" type="image/webp">
+            <img src="img/producto-anua.jpg" alt="Anua" loading="lazy" width="2734" height="2614">
+        </picture>
         <h3>Anua - Espuma Limpiadora Heartleaf Quercetinol Pore</h3>
         <p>19 €</p>
     </a>
@@ -119,21 +131,30 @@
     <article class="producto"
     data-categoria="limpiadores"
     data-marca="althea">
-        <img src="img/producto-althea.jpg" alt="Limpiador Dr. Althea">
+        <picture>
+            <source srcset="img/producto-althea.webp" type="image/webp">
+            <img src="img/producto-althea.jpg" alt="Limpiador Dr. Althea" loading="lazy" width="265" height="265">
+        </picture>
         <h3>Dr. Althea - 345 Relief Daily Gel Cleanser</h3>
         <p>14 €</p>
     </article>
     <article class="producto"
     data-categoria="limpiadores"
     data-marca="cosrx">
-        <img src="img/producto-salicylic.jpg" alt="Limpiador COSRX">
+        <picture>
+            <source srcset="img/producto-salicylic.webp" type="image/webp">
+            <img src="img/producto-salicylic.jpg" alt="Limpiador COSRX" loading="lazy" width="265" height="265">
+        </picture>
         <h3>COSRX - Limpiador facial Salicylic Acid Daily Gentle</h3>
         <p>12 €</p>
     </article>
     <article class="producto"
     data-categoria="limpiadores"
     data-marca="mixsoon">
-        <img src="img/producto-mixsoon.jpg" alt="Limpiador mixsoon">
+        <picture>
+            <source srcset="img/producto-mixsoon.webp" type="image/webp">
+            <img src="img/producto-mixsoon.jpg" alt="Limpiador mixsoon" loading="lazy" width="265" height="265">
+        </picture>
         <h3>mixsoon - Espuma Limpiadora Centella</h3>
         <p>11 €</p>
    </article>

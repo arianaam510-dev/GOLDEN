@@ -1,3 +1,4 @@
+/* Ajustes de selectores picture y posición de los indicadores con apoyo de ChatGPT. */
 :root {
   --color-primario: #405647;
   --color-secundario: #E2E5DA;
@@ -189,7 +190,8 @@
     height: auto;
     padding-bottom: 80px;
   }
-  .banner > img {
+  .banner > img,
+  .banner > picture > img {
     display: block;
     width: 100%;
     height: auto;
@@ -225,7 +227,7 @@
   }
   .indicadores {
     left: 5%;
-    bottom: 38px;
+    bottom: 28px;
   }
   .flecha {
     width: 44px;
@@ -240,7 +242,8 @@
   }
 }
 @media (min-width: 768px) {
-  .banner > img {
+  .banner > img,
+  .banner > picture > img {
     display: block;
     width: 100%;
     height: auto;
@@ -519,7 +522,8 @@
     gap: 15px;
     align-items: start;
   }
-  .producto-carrito > img {
+  .producto-carrito > img,
+  .producto-carrito > picture > img {
     width: 100%;
     height: auto;
     aspect-ratio: 1/1;

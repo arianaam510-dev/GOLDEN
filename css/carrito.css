@@ -274,3 +274,8 @@ body {
     font-size: 13px;
     color: #405647;
 }
+
+/* Evita que el nuevo contenedor picture se comprima en el flex (apoyo de ChatGPT). */
+.producto-carrito > picture {
+    flex: 0 0 auto;
+}

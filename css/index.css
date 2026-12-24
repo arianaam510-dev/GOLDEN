@@ -3,16 +3,18 @@
     padding: 0;
     box-sizing: border-box;
 }
-/* Fuentes */
+/* Fuentes: font-display añadido con ayuda de ChatGPT para evitar texto invisible durante la carga. */
 @font-face {
     font-family: 'Manrope';
     src: url('../fonts/Manrope-Regular.ttf');
     font-weight: 400;
+    font-display: swap;
 }
 @font-face {
     font-family: 'Manrope';
     src: url('../fonts/Manrope-Bold.ttf');
     font-weight: 700;
+    font-display: swap;
 }
 body {
     font-family: 'Manrope', sans-serif;
@@ -130,24 +132,41 @@ body {
     background-color: #405647;
     color: white;
 }
-/* Indicadores del slider */
+/* Indicadores del slider: tamaño de interacción accesible, con ayuda de ChatGPT.
+   Conservamos el círculo visual pequeño en un botón pulsable de 28 × 28 px. */
 .indicadores {
     position: absolute;
-    bottom: 30px;
+    bottom: 20px;
     left: 10%;
     display: flex;
-    gap: 8px;
+    gap: 4px;
 }
 .circulo {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.circulo::before {
+    content: "";
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background-color: #999999;
 }
-.circulo.activo {
+.circulo.activo::before {
     width: 25px;
     border-radius: 10px;
     background-color: #405647;
+}
+.circulo:focus-visible {
+    outline: 2px solid #405647;
+    outline-offset: 2px;
+    border-radius: 5px;
 }
 /* Flechas del slider */
 .flecha {
@@ -299,6 +318,7 @@ body {
 }
 .tarjeta-producto img {
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     display: block;
@@ -310,6 +330,7 @@ body {
 /* Información */
 .info-producto {
     background-color: #E2E5DA;
+    color: #242218;
     padding: 18px;
 }
 .marca-precio {
@@ -324,7 +345,8 @@ body {
 .marca-precio h3 {
     font-size: 13px;
     font-weight: 400;
-    color: #666666;
+    /* Contraste mejorado con ayuda de ChatGPT; verde de la identidad GOLDEN. */
+    color: #405647;
 }
 .info-producto p {
     font-size: 15px;
@@ -452,4 +474,9 @@ body {
     justify-content: center;
     width: auto;
     flex: 0 0 auto;
+}
+
+/* Ajuste de contenedores picture con ayuda de ChatGPT; conserva la maquetación. */
+picture {
+    display: block;
 }

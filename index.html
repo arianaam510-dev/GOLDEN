@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Golden</title>
+    <title>GOLDEN - Cosmética coreana</title>
+    <!-- SEO: descripción de la página, revisada con ayuda de ChatGPT. -->
+    <meta name="description" content="Descubre GOLDEN, una tienda de cosmética coreana con productos de limpieza, hidratación y protección solar para tu rutina facial.">
 
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/main.css">
@@ -13,13 +15,14 @@
     <script src="js/newsletter.js" defer></script>
 </head>
 <body>
+    <!-- Optimización de imágenes con apoyo de ChatGPT: picture, WebP y dimensiones, conservando el archivo original como alternativa. -->
    <header>
     <p class="barra-verde" style="color: white;">
         Envío gratuito en pedidos desde 20 €
     </p>
     <nav class="navegacion">
         <a href="index.html" class="logo">
-            <img src="img/Logo golden.png" alt="Golden">
+            <img src="img/Logo golden.png" alt="Golden" width="458" height="82">
         </a>
         <button class="menu-toggle" type="button"
             aria-expanded="false"
@@ -52,7 +55,10 @@
     <main>
         <!-- SECTION 1: BANNER -->
        <section class="banner">
-    <img id="imagen-banner" src="img/banner principal.jpg" alt="Cuidado facial coreano">
+    <picture>
+        <source srcset="img/banner%20principal.webp" type="image/webp">
+        <img id="imagen-banner" src="img/banner principal.jpg" alt="Cuidado facial coreano" width="1398" height="604" fetchpriority="high">
+    </picture>
     <div class="contenido">
         <span class="etiqueta-banner">
             THE GOLDEN RITUAL
@@ -66,7 +72,7 @@
             Explorar tienda →
         </a>
     </div>
-    <!-- PEC 5: Slider interactivo -->
+    <!-- PEC 5: Slider interactivo. Área pulsable accesible ajustada con ayuda de ChatGPT. -->
     <div class="indicadores">
     <button class="circulo activo" type="button" aria-label="Diapositiva 1" aria-current="true"></button>
     <button class="circulo" type="button" aria-label="Diapositiva 2"></button>
@@ -82,21 +88,30 @@
     <div class="contenedor-categorias">
         <a href="tienda.html" class="tarjeta-categoria">
             <div class="foto-categoria">
-                <img src="img/categoria-limpiadores.jpg" alt="Limpiadores">
+                <picture>
+                    <source srcset="img/categoria-limpiadores.webp" type="image/webp">
+                    <img src="img/categoria-limpiadores.jpg" alt="Limpiadores" loading="lazy" width="369" height="373">
+                </picture>
                 <span>Explorar</span>
             </div>
             <h3>Limpiadores</h3>
         </a>
         <a href="tienda.html" class="tarjeta-categoria">
             <div class="foto-categoria">
-                <img src="img/categoria-serums.jpg" alt="Sérums">
+                <picture>
+                    <source srcset="img/categoria-serums.webp" type="image/webp">
+                    <img src="img/categoria-serums.jpg" alt="Sérums" loading="lazy" width="338" height="360">
+                </picture>
                 <span>Explorar</span>
             </div>
             <h3>Sérums</h3>
         </a>
         <a href="tienda.html" class="tarjeta-categoria">
             <div class="foto-categoria">
-                <img src="img/categoria-protector.jpg" alt="Protección solar">
+                <picture>
+                    <source srcset="img/categoria-protector.webp" type="image/webp">
+                    <img src="img/categoria-protector.jpg" alt="Protección solar" loading="lazy" width="370" height="356">
+                </picture>
                 <span>Explorar</span>
             </div>
             <h3>Protección solar</h3>
@@ -120,7 +135,10 @@
     </div>
     <div class="contenedor-productos">
         <article class="tarjeta-producto">
-             <img src="img/Anua 1.png" alt="Anua">
+             <picture>
+                 <source srcset="img/Anua%201.webp" type="image/webp">
+                 <img src="img/Anua 1.png" alt="Anua" loading="lazy" width="368" height="521">
+             </picture>
             <div class="info-producto">
                 <div class="marca-precio">
                     <h3>Anua</h3>
@@ -130,7 +148,10 @@
             </div>
         </article>
         <article class="tarjeta-producto">
-            <img src="img/Torriden 2.jpg" alt="Torriden">
+            <picture>
+                <source srcset="img/Torriden%202.webp" type="image/webp">
+                <img src="img/Torriden 2.jpg" alt="Torriden" loading="lazy" width="368" height="521">
+            </picture>
             <div class="info-producto">
                 <div class="marca-precio">
                     <h3>Torriden</h3>
@@ -140,7 +161,10 @@
             </div>
         </article>
         <article class="tarjeta-producto">
-            <img src="img/Laneige 3.jpg" alt="Laneige">
+            <picture>
+                <source srcset="img/Laneige%203.webp" type="image/webp">
+                <img src="img/Laneige 3.jpg" alt="Laneige" loading="lazy" width="368" height="521">
+            </picture>
             <div class="info-producto">
                 <div class="marca-precio">
                     <h3>Laneige</h3>

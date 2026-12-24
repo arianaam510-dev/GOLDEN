@@ -106,7 +106,15 @@ if (document.querySelector(".catalogo")) {
 
             const texto = textosBanner[indiceActual];
 
+            // Con ayuda de ChatGPT: actualizar también la versión WebP al cambiar de diapositiva.
+            const fuenteBanner = imagenBanner.closest("picture")?.querySelector("source");
+            if (fuenteBanner) {
+                fuenteBanner.srcset = encodeURI(imagenes[indiceActual].replace(/\.(jpe?g|png)$/i, ".webp"));
+            }
             imagenBanner.src = imagenes[indiceActual];
+            // Las dimensiones del banner inicial y las siguientes diapositivas son distintas.
+            imagenBanner.width = indiceActual === 0 ? 1398 : 1908;
+            imagenBanner.height = indiceActual === 0 ? 604 : 824;
             imagenBanner.alt = texto.alt;
             banner.dataset.slide = indiceActual;
 
@@ -279,7 +287,14 @@ if (document.querySelector(".catalogo")) {
 
                 if (!imagen) return;
 
+                // Con ayuda de ChatGPT: mantener sincronizadas la imagen principal y su fuente WebP.
+                const fuentePrincipal = principal.closest("picture")?.querySelector("source");
+                if (fuentePrincipal) {
+                    fuentePrincipal.srcset = imagen.src.replace(/\.(jpe?g|png)$/i, ".webp");
+                }
                 principal.src = imagen.src;
+                principal.width = imagen.getAttribute("width");
+                principal.height = imagen.getAttribute("height");
                 principal.alt = imagen.alt;
 
                 miniaturas.forEach(elemento => {

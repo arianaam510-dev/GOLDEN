@@ -12,7 +12,8 @@
         lightbox.appendChild(imagenAmpliada);
 
         abrir.addEventListener("click", () => {
-            imagenAmpliada.src = foto.src;
+            // Mostrar la fuente WebP seleccionada por el navegador (apoyo de ChatGPT).
+            imagenAmpliada.src = foto.currentSrc || foto.src;
             imagenAmpliada.alt = foto.alt;
             lightbox.showModal();
         });

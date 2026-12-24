@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Golden - Producto</title>
+    <!-- SEO: descripción de la página, revisada con ayuda de ChatGPT. -->
+    <meta name="description" content="Conoce el limpiador facial Anua en GOLDEN: descubre sus características, modo de uso y fotografías del producto.">
 
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/producto.css">
@@ -18,6 +20,7 @@
     <script src="js/favoritos.js" defer></script>
 </head>
 <body>
+    <!-- Optimización de imágenes con apoyo de ChatGPT: picture, WebP y dimensiones, conservando el archivo original como alternativa. -->
 
     <!-- CABECERA -->
 
@@ -29,7 +32,7 @@
         <nav class="navegacion">
 
             <a href="index.html" class="logo">
-                <img src="img/Logo golden.png" alt="Golden">
+                <img src="img/Logo golden.png" alt="Golden" width="458" height="82">
             </a>
 
             <button class="menu-toggle" type="button"
@@ -80,19 +83,31 @@
                 <div class="miniaturas">
 
                     <button type="button" aria-pressed="true">
-                        <img src="img/producto-anua.jpg" alt="Limpiador Anua">
+                        <picture>
+                            <source srcset="img/producto-anua.webp" type="image/webp">
+                            <img src="img/producto-anua.jpg" alt="Limpiador Anua" loading="lazy" width="2734" height="2614">
+                        </picture>
                     </button>
 
                     <button type="button" aria-pressed="false">
-                        <img src="img/aplicacion.jpg" alt="Aplicación del producto">
+                        <picture>
+                            <source srcset="img/aplicacion.webp" type="image/webp">
+                            <img src="img/aplicacion.jpg" alt="Aplicación del producto" loading="lazy" width="1344" height="1344">
+                        </picture>
                     </button>
 
                     <button type="button" aria-pressed="false">
-                        <img src="img/textura.jpg" alt="Textura del producto">
+                        <picture>
+                            <source srcset="img/textura.webp" type="image/webp">
+                            <img src="img/textura.jpg" alt="Textura del producto" loading="lazy" width="1344" height="1344">
+                        </picture>
                     </button>
 
                     <button type="button" aria-pressed="false">
-                        <img src="img/montaje.jpg" alt="Detalle del producto">
+                        <picture>
+                            <source srcset="img/montaje.webp" type="image/webp">
+                            <img src="img/montaje.jpg" alt="Detalle del producto" loading="lazy" width="1344" height="1344">
+                        </picture>
                     </button>
 
                 </div>
@@ -104,9 +119,12 @@
                         aria-label="Ampliar fotografía"
                         aria-haspopup="dialog">
 
-                        <img id="foto-principal"
+                        <picture>
+                            <source srcset="img/producto-anua.webp" type="image/webp">
+                            <img id="foto-principal"
                             src="img/producto-anua.jpg"
-                            alt="Limpiador Anua">
+                            alt="Limpiador Anua" width="2734" height="2614">
+                        </picture>
 
                     </button>
 

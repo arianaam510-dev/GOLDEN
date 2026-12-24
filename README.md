@@ -210,3 +210,25 @@ El proceso de compra, el código promocional y la suscripción al newsletter tie
 Ariana Ayala Muñoz
 
 PEC 5 — Añadiendo interacción
+
+## Ajustes de auditoría PageSpeed Insights (22/12/2026)
+
+Informe de partida: https://pagespeed.web.dev/analysis/https-arianaam510-dev-github-io-GOLDEN/e65cu85hkrf2k41ec7uni6?form_factor=desktop
+
+- Inicio, escritorio: rendimiento 99, accesibilidad 90, buenas prácticas 100, SEO 91.
+- Inicio, móvil: rendimiento 89, accesibilidad 90, buenas prácticas 100, SEO 91.
+- Problemas: uso de JPG/PNG pese a existir WebP, prioridad del banner, fuentes, tamaño de los indicadores y contraste de los nombres de marca, falta de metadescripción.
+
+### Apoyo de IA y cambios realizados
+
+ChatGPT se utilizó como apoyo para revisar el diagnóstico y proponer y aplicar cambios concretos sobre el proyecto existente. Solicitud de trabajo: corregir en bloque los avisos de PageSpeed, conservando el diseño y las interacciones. Los cambios asistidos se identifican con comentarios en el código:
+- HTML de las cinco páginas: metadescripciones específicas, picture con source WebP y alternativa original, dimensiones de imágenes rasterizadas y carga diferida de imágenes secundarias. El banner inicial tiene fetchpriority="high" y no usa lazy loading.
+- CSS y Sass: font-display: swap, áreas pulsables de 28 px para los indicadores conservando su apariencia, mayor contraste de las marcas y ajustes de selectores para los nuevos contenedores de imágenes.
+- JS: sincronización de las fuentes WebP del banner y de la galería; uso de currentSrc en el lightbox.
+- Se mantienen las funcionalidades existentes y no se incorporan frameworks, backend ni pagos reales.
+
+La nueva auditoría de Lighthouse y la validación W3C deben realizarse después de publicar los cambios. Las puntuaciones indicadas son previas a la actualización. Antes de entregar, la autora debe revisar, comprender y poder explicar estos ajustes, consultar al profesor sobre las partes asistidas por IA y documentarlas también en la memoria.
+
+### Comprobaciones de esta copia
+
+Se revisaron las referencias locales y las dimensiones de las 22 etiquetas picture, las metadescripciones de las cinco páginas y la sintaxis de los scripts con Node. Se realizaron pruebas de lógica simulada de cambio de fuente del carrusel, galería y ampliación de imagen; no sustituyen una prueba de navegador real. Los siete archivos rasterizados de la página de inicio suman 1.608.063 bytes en los formatos de partida y 100.622 bytes en sus versiones WebP (reducción del 93,7 % del peso de esos archivos, no del sitio completo). Pendientes: verificación visual y de interacciones en navegador, W3C y nueva auditoría de Lighthouse.
