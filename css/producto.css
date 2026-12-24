@@ -136,6 +136,10 @@ body {
 /* BOTÓN DE COMPRA */
 .boton-carro {
     display: block;
+    width: 100%;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
     background-color: #405647;
     color: white;
     padding: 15px;

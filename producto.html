@@ -6,18 +6,31 @@
     <title>Golden - Producto</title>
     <!-- SEO: descripción de la página, revisada con ayuda de ChatGPT. -->
     <meta name="description" content="Conoce el limpiador facial Anua en GOLDEN: descubre sus características, modo de uso y fotografías del producto.">
+    <!-- Open Graph y favicon: revisión de la rúbrica con ChatGPT. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GOLDEN">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Golden - Producto">
+    <meta property="og:description" content="Conoce el limpiador facial Anua en GOLDEN: descubre sus características, modo de uso y fotografías del producto.">
+    <meta property="og:url" content="https://arianaam510-dev.github.io/GOLDEN/producto.html">
+    <meta property="og:image" content="https://arianaam510-dev.github.io/GOLDEN/img/banner-principal.jpg">
+    <meta property="og:image:alt" content="GOLDEN: cosmética coreana">
+    <meta property="og:image:width" content="1398">
+    <meta property="og:image:height" content="604">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
 
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/producto.css">
     <link rel="stylesheet" href="css/main.css">
 
-    <script src="js/interacciones.js" defer></script>
-    <script src="js/lightbox.js" defer></script>
-    <script src="js/cantidad.js" defer></script>
+    <script src="js/interacciones.js?v=4" defer></script>
+    <script src="js/lightbox.js?v=4" defer></script>
+    <script src="js/cantidad.js?v=4" defer></script>
     <script src="js/acordeones.js" defer></script>
-    <script src="js/newsletter.js" defer></script>
+    <script src="js/newsletter.js?v=4" defer></script>
     <script src="js/contador.js" defer></script>
-    <script src="js/favoritos.js" defer></script>
+    <script src="js/favoritos.js?v=4" defer></script>
 </head>
 <body>
     <!-- Optimización de imágenes con apoyo de ChatGPT: picture, WebP y dimensiones, conservando el archivo original como alternativa. -->
@@ -31,31 +44,36 @@
 
         <nav class="navegacion">
 
-            <a href="index.html" class="logo">
-                <img src="img/logo-golden.png" alt="Golden" width="458" height="82">
+            <a href="index.html" class="logo" title="Ir a la página de inicio">
+                <picture>
+                    <source media="(max-width: 767px)" srcset="img/logo-golden.webp" type="image/webp">
+                    <source srcset="img/logo-golden.webp" type="image/webp">
+                    <img src="img/logo-golden.png" alt="Golden" width="458" height="82">
+                </picture>
             </a>
 
             <button class="menu-toggle" type="button"
                 aria-expanded="false"
                 aria-controls="menu-principal"
-                aria-label="Menú">☰</button>
+                aria-label="Menú" title="Menú">☰</button>
 
-            <div class="menu" id="menu-principal">
-                <a href="index.html">Home</a>
-                <a href="tienda.html">Tienda</a>
-            </div>
+            <ul class="menu" id="menu-principal">
+                <li><a href="index.html" title="Ir a la página de inicio">Home</a></li>
+                <li><a href="tienda.html" title="Tienda">Tienda</a></li>
+            </ul>
 
             <div class="buscador">
                 <img src="img/icono-busqueda.svg" alt="">
-                <input type="search" placeholder="Buscar" aria-label="Buscar">
+                <label class="solo-lector" for="busqueda-global">Buscar productos</label>
+                <input id="busqueda-global" type="search" placeholder="Buscar" aria-label="Buscar">
             </div>
 
             <div class="iconos">
-                <a href="tienda.html?favoritos=true" aria-label="Ver favoritos">
+                <a href="tienda.html?favoritos=true" aria-label="Ver favoritos" title="Ver favoritos">
                    <img src="img/icono-favoritos.svg" alt="Favoritos">
 </a>
 
-                <a href="carrito.html">
+                <a href="carrito.html" title="Ver carrito">
                     <img src="img/bolsa.svg" alt="Carrito">
                 </a>
 
@@ -71,7 +89,7 @@
     <main class="pagina-producto">
 
         <nav class="ruta-producto" aria-label="Ruta de navegación">
-            <a href="tienda.html">Tienda</a> / Limpiadores / Anua
+            <a href="tienda.html" title="Tienda">Tienda</a> / Limpiadores / Anua
         </nav>
 
         <!-- Contenedores de maquetación: el h1 es el encabezado principal (revisión con ChatGPT). -->
@@ -83,29 +101,33 @@
 
                 <div class="miniaturas">
 
-                    <button type="button" aria-pressed="true">
+                    <button type="button" aria-pressed="true" title="Ver fotografía: Limpiador Anua">
                         <picture>
+                            <source media="(max-width: 767px)" srcset="img/producto-anua-movil.webp" type="image/webp">
                             <source srcset="img/producto-anua.webp" type="image/webp">
-                            <img src="img/producto-anua.jpg" alt="Limpiador Anua" loading="lazy" width="2734" height="2614">
+                            <img src="img/producto-anua.jpg" alt="Limpiador Anua" loading="lazy" width="2000" height="1912">
                         </picture>
                     </button>
 
-                    <button type="button" aria-pressed="false">
+                    <button type="button" aria-pressed="false" title="Ver fotografía: Aplicación del producto">
                         <picture>
+                            <source media="(max-width: 767px)" srcset="img/aplicacion-movil.webp" type="image/webp">
                             <source srcset="img/aplicacion.webp" type="image/webp">
                             <img src="img/aplicacion.jpg" alt="Aplicación del producto" loading="lazy" width="1344" height="1344">
                         </picture>
                     </button>
 
-                    <button type="button" aria-pressed="false">
+                    <button type="button" aria-pressed="false" title="Ver fotografía: Textura del producto">
                         <picture>
+                            <source media="(max-width: 767px)" srcset="img/textura-movil.webp" type="image/webp">
                             <source srcset="img/textura.webp" type="image/webp">
                             <img src="img/textura.jpg" alt="Textura del producto" loading="lazy" width="1344" height="1344">
                         </picture>
                     </button>
 
-                    <button type="button" aria-pressed="false">
+                    <button type="button" aria-pressed="false" title="Ver fotografía: Detalle del producto">
                         <picture>
+                            <source media="(max-width: 767px)" srcset="img/montaje-movil.webp" type="image/webp">
                             <source srcset="img/montaje.webp" type="image/webp">
                             <img src="img/montaje.jpg" alt="Detalle del producto" loading="lazy" width="1344" height="1344">
                         </picture>
@@ -118,13 +140,14 @@
                     <button type="button"
                         class="abrir-lightbox"
                         aria-label="Ampliar fotografía"
-                        aria-haspopup="dialog">
+                        aria-haspopup="dialog" title="Ampliar fotografía">
 
                         <picture>
+                            <source media="(max-width: 767px)" srcset="img/producto-anua-movil.webp" type="image/webp">
                             <source srcset="img/producto-anua.webp" type="image/webp">
                             <img id="foto-principal"
                             src="img/producto-anua.jpg"
-                            alt="Limpiador Anua" width="2734" height="2614">
+                            alt="Limpiador Anua" width="2000" height="1912">
                         </picture>
 
                     </button>
@@ -148,10 +171,10 @@
                             type="button"
                             data-favorito="anua"
                             aria-label="Guardar Anua en favoritos"
-                            aria-pressed="false">♡</button>
+                            aria-pressed="false" title="Guardar Anua en favoritos">♡</button>
 
                         <button type="button"
-                            aria-label="Compartir">↗</button>
+                            aria-label="Compartir" title="Compartir">↗</button>
 
                     </div>
 
@@ -184,22 +207,22 @@
 
                         <button id="restar-cantidad"
                             type="button"
-                            aria-label="Disminuir cantidad">−</button>
+                            aria-label="Disminuir cantidad" title="Disminuir cantidad">−</button>
 
                         <span id="cantidad-producto"
                             aria-live="polite">1</span>
 
                         <button id="sumar-cantidad"
                             type="button"
-                            aria-label="Aumentar cantidad">+</button>
+                            aria-label="Aumentar cantidad" title="Aumentar cantidad">+</button>
 
                     </div>
 
                 </div>
 
-                <a href="carrito.html" class="boton-carro">
+                <button type="button" class="boton-carro" title="Añadir al carrito">
                     Añadir al carro — 19 €
-                </a>
+                </button>
 
 
                 <!-- ACORDEONES -->
@@ -234,7 +257,7 @@
 
             <h2>Suscríbete a nuestro<br>newsletter.</h2>
 
-            <form class="formulario-newsletter">
+            <form class="formulario-newsletter" action="producto.html" method="post">
 
                 <label for="correo">
                     Recibe novedades, lanzamientos y promociones exclusivas.
@@ -248,7 +271,7 @@
                         placeholder="Correo electrónico"
                         required>
 
-                    <button type="submit">Suscribirme</button>
+                    <button type="submit" disabled title="Suscribirme">Suscribirme</button>
 
                 </div>
 
@@ -269,7 +292,7 @@
 
         <button type="button"
             class="cerrar-lightbox"
-            aria-label="Cerrar imagen">×</button>
+            aria-label="Cerrar imagen" title="Cerrar imagen">×</button>
 
     </dialog>
 

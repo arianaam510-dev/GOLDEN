@@ -154,6 +154,9 @@
             actualizarResumen();
 
         });
+
+        // Habilitar sólo con el envío simulado preparado (revisión con ChatGPT).
+        formularioPromocion.querySelector('button[type="submit"]').disabled = false;
     }
 
 

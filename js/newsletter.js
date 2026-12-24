@@ -11,6 +11,9 @@
 
             formulario.reset();
         });
+
+        // Habilitar sólo con el envío simulado preparado (revisión con ChatGPT).
+        formulario.querySelector('button[type="submit"]').disabled = false;
     }
 
 })();

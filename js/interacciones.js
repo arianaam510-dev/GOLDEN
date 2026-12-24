@@ -27,7 +27,7 @@ if (document.querySelector(".catalogo")) {
 
         navegacion.classList.add("menu-listo");
 
-        botonMenu.addEventListener("click", () => {
+        botonMenu.addEventListener("click", function alternarMenu() {
 
             const abierto = menu.classList.toggle("is-open");
 
@@ -47,7 +47,7 @@ if (document.querySelector(".catalogo")) {
 
         catalogo.classList.add("filtros-listos");
 
-        botonFiltros.addEventListener("click", () => {
+        botonFiltros.addEventListener("click", function alternarFiltros() {
 
             const abierto = panelFiltros.classList.toggle("is-open");
 
@@ -56,6 +56,21 @@ if (document.querySelector(".catalogo")) {
         });
     }
 
+
+    // Rúbrica (revisión con ChatGPT): sincronizar variantes WebP al cambiar la foto.
+    const variantesMoviles = new Set(["aplicacion.webp", "banner-principal.webp", "banner_2.webp", "banner_3.webp", "montaje.webp", "producto-anua.webp", "textura.webp"]);
+
+    function actualizarFuentes(imagen, ruta) {
+        const picture = imagen.closest("picture");
+        if (!picture) return;
+        const webp = ruta.replace(/\.(jpe?g|png)$/i, ".webp");
+        const nombre = webp.split("/").pop();
+        const movil = variantesMoviles.has(nombre) ? webp.replace(/\.webp$/i, "-movil.webp") : webp;
+        const fuenteMovil = picture.querySelector("source[media]");
+        const fuenteNormal = picture.querySelector("source:not([media])");
+        if (fuenteMovil) fuenteMovil.srcset = movil;
+        if (fuenteNormal) fuenteNormal.srcset = webp;
+    }
 
     // 03. SLIDER DEL BANNER
 
@@ -106,11 +121,7 @@ if (document.querySelector(".catalogo")) {
 
             const texto = textosBanner[indiceActual];
 
-            // Con ayuda de ChatGPT: actualizar también la versión WebP al cambiar de diapositiva.
-            const fuenteBanner = imagenBanner.closest("picture")?.querySelector("source");
-            if (fuenteBanner) {
-                fuenteBanner.srcset = encodeURI(imagenes[indiceActual].replace(/\.(jpe?g|png)$/i, ".webp"));
-            }
+            actualizarFuentes(imagenBanner, imagenes[indiceActual]);
             imagenBanner.src = imagenes[indiceActual];
             // Las dimensiones del banner inicial y las siguientes diapositivas son distintas.
             imagenBanner.width = indiceActual === 0 ? 1398 : 1908;
@@ -142,11 +153,11 @@ if (document.querySelector(".catalogo")) {
             });
         }
 
-        flechaDerecha.addEventListener("click", () => {
+        flechaDerecha.addEventListener("click", function siguienteBanner() {
             cambiarBanner(indiceActual + 1);
         });
 
-        flechaIzquierda.addEventListener("click", () => {
+        flechaIzquierda.addEventListener("click", function anteriorBanner() {
             cambiarBanner(indiceActual - 1);
         });
 
@@ -287,11 +298,7 @@ if (document.querySelector(".catalogo")) {
 
                 if (!imagen) return;
 
-                // Con ayuda de ChatGPT: mantener sincronizadas la imagen principal y su fuente WebP.
-                const fuentePrincipal = principal.closest("picture")?.querySelector("source");
-                if (fuentePrincipal) {
-                    fuentePrincipal.srcset = imagen.src.replace(/\.(jpe?g|png)$/i, ".webp");
-                }
+                actualizarFuentes(principal, imagen.src);
                 principal.src = imagen.src;
                 principal.width = imagen.getAttribute("width");
                 principal.height = imagen.getAttribute("height");

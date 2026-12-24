@@ -6,13 +6,26 @@
     <title>GOLDEN - Tienda de cosmética coreana</title>
     <!-- SEO: descripción de la página, revisada con ayuda de ChatGPT. -->
     <meta name="description" content="Explora el catálogo GOLDEN de cosmética coreana. Encuentra tus productos favoritos y filtra por categoría o marca.">
+    <!-- Open Graph y favicon: revisión de la rúbrica con ChatGPT. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GOLDEN">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="GOLDEN - Tienda de cosmética coreana">
+    <meta property="og:description" content="Explora el catálogo GOLDEN de cosmética coreana. Encuentra tus productos favoritos y filtra por categoría o marca.">
+    <meta property="og:url" content="https://arianaam510-dev.github.io/GOLDEN/tienda.html">
+    <meta property="og:image" content="https://arianaam510-dev.github.io/GOLDEN/img/banner-principal.jpg">
+    <meta property="og:image:alt" content="GOLDEN: cosmética coreana">
+    <meta property="og:image:width" content="1398">
+    <meta property="og:image:height" content="604">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/tienda.css">
     <link rel="stylesheet" href="css/main.css">
-    <script src="js/interacciones.js" defer></script>
-    <script src="js/favoritos.js" defer></script>
+    <script src="js/interacciones.js?v=4" defer></script>
+    <script src="js/favoritos.js?v=4" defer></script>
     <script src="js/contador.js" defer></script>
-    <script src="js/newsletter.js" defer></script>
+    <script src="js/newsletter.js?v=4" defer></script>
     
  
 </head>
@@ -23,27 +36,32 @@
         Envío gratuito en pedidos desde 20 €
     </p>
     <nav class="navegacion">
-        <a href="index.html" class="logo">
-            <img src="img/logo-golden.png" alt="Golden" width="458" height="82">
+        <a href="index.html" class="logo" title="Ir a la página de inicio">
+            <picture>
+                <source media="(max-width: 767px)" srcset="img/logo-golden.webp" type="image/webp">
+                <source srcset="img/logo-golden.webp" type="image/webp">
+                <img src="img/logo-golden.png" alt="Golden" width="458" height="82">
+            </picture>
         </a>
         <button class="menu-toggle" type="button"
     aria-expanded="false"
     aria-controls="menu-principal"
-    aria-label="Menú">☰</button>
+    aria-label="Menú" title="Menú">☰</button>
 
-<div class="menu" id="menu-principal">
-            <a href="index.html">Home</a>
-            <a href="tienda.html">Tienda</a>
-        </div>
+<ul class="menu" id="menu-principal">
+                <li><a href="index.html" title="Ir a la página de inicio">Home</a></li>
+                <li><a href="tienda.html" title="Tienda">Tienda</a></li>
+            </ul>
         <div class="buscador">
             <img src="img/icono-busqueda.svg" alt="">
-            <input type="search" placeholder="Buscar" aria-label="Buscar">
+            <label class="solo-lector" for="busqueda-global">Buscar productos</label>
+            <input id="busqueda-global" type="search" placeholder="Buscar" aria-label="Buscar">
         </div>
         <div class="iconos">
-       <a href="tienda.html?favoritos=true" aria-label="Ver favoritos">
+       <a href="tienda.html?favoritos=true" aria-label="Ver favoritos" title="Ver favoritos">
             <img src="img/icono-favoritos.svg" alt="Favoritos">
 </a>
-            <a href="carrito.html">
+            <a href="carrito.html" title="Ver carrito">
                 <img src="img/bolsa.svg" alt="Carrito">
             </a>
             <span>2</span>
@@ -58,7 +76,7 @@
             <div class="catalogo">
     <button class="boton-filtros" type="button"
         aria-expanded="false"
-        aria-controls="panel-filtros">
+        aria-controls="panel-filtros" title="Filtrar productos">
         Filtrar productos
     </button>
 
@@ -66,19 +84,23 @@
         <h2>Filtros</h2>
         <h3>Categoría</h3>
 
-   <label><input type="checkbox" name="categoria" value="limpiadores"> Limpiadores</label>
-   <label><input type="checkbox" name="categoria" value="serums"> Sérums</label>
-   <label><input type="checkbox" name="categoria" value="solar"> Protector solar</label>
-   <label><input type="checkbox" name="categoria" value="tonicos"> Tónicos</label>
-   <label><input type="checkbox" name="categoria" value="hidratantes"> Hidratantes</label>
-   <label><input type="checkbox" name="categoria" value="mascarillas"> Mascarillas</label>
+        <ul class="lista-filtros">
+            <li><label><input type="checkbox" name="categoria" value="limpiadores"> Limpiadores</label></li>
+            <li><label><input type="checkbox" name="categoria" value="serums"> Sérums</label></li>
+            <li><label><input type="checkbox" name="categoria" value="solar"> Protector solar</label></li>
+            <li><label><input type="checkbox" name="categoria" value="tonicos"> Tónicos</label></li>
+            <li><label><input type="checkbox" name="categoria" value="hidratantes"> Hidratantes</label></li>
+            <li><label><input type="checkbox" name="categoria" value="mascarillas"> Mascarillas</label></li>
+        </ul>
 
 <h3>Marcas</h3>
 
-   <label><input type="checkbox" name="marca" value="cosrx"> COSRX</label>
-   <label><input type="checkbox" name="marca" value="beauty-of-joseon"> Beauty of Joseon</label>
-   <label><input type="checkbox" name="marca" value="anua"> Anua</label>
-   <label><input type="checkbox" name="marca" value="skin1004"> Skin 1004</label>
+        <ul class="lista-filtros">
+            <li><label><input type="checkbox" name="marca" value="cosrx"> COSRX</label></li>
+            <li><label><input type="checkbox" name="marca" value="beauty-of-joseon"> Beauty of Joseon</label></li>
+            <li><label><input type="checkbox" name="marca" value="anua"> Anua</label></li>
+            <li><label><input type="checkbox" name="marca" value="skin1004"> Skin 1004</label></li>
+        </ul>
 </aside>
 
     <div class="productos">
@@ -94,9 +116,10 @@
         type="button"
         data-favorito="cosrx-low-ph"
         aria-label="Favorito: limpiador COSRX"
-        aria-pressed="false">♡</button>
+        aria-pressed="false" title="Favorito: limpiador COSRX">♡</button>
 
     <picture>
+        <source media="(max-width: 767px)" srcset="img/producto-cosrx.webp" type="image/webp">
         <source srcset="img/producto-cosrx.webp" type="image/webp">
         <img src="img/producto-cosrx.jpg" alt="Limpiador COSRX" loading="lazy" width="265" height="265">
     </picture>
@@ -110,6 +133,7 @@
     data-categoria="limpiadores"
     data-marca="skin1004">
         <picture>
+            <source media="(max-width: 767px)" srcset="img/producto-skin1004.webp" type="image/webp">
             <source srcset="img/producto-skin1004.webp" type="image/webp">
             <img src="img/producto-skin1004.jpg" alt="Limpiador SKIN1004" loading="lazy" width="265" height="265">
         </picture>
@@ -119,10 +143,11 @@
    <article class="producto"
     data-categoria="limpiadores"
     data-marca="anua">
-    <a href="producto.html">
+    <a href="producto.html" title="Anua - Espuma Limpiadora Heartleaf Quercetinol Pore">
         <picture>
+            <source media="(max-width: 767px)" srcset="img/producto-anua-movil.webp" type="image/webp">
             <source srcset="img/producto-anua.webp" type="image/webp">
-            <img src="img/producto-anua.jpg" alt="Anua" loading="lazy" width="2734" height="2614">
+            <img src="img/producto-anua.jpg" alt="Anua" loading="lazy" width="2000" height="1912">
         </picture>
         <h3>Anua - Espuma Limpiadora Heartleaf Quercetinol Pore</h3>
         <p>19 €</p>
@@ -132,6 +157,7 @@
     data-categoria="limpiadores"
     data-marca="althea">
         <picture>
+            <source media="(max-width: 767px)" srcset="img/producto-althea.webp" type="image/webp">
             <source srcset="img/producto-althea.webp" type="image/webp">
             <img src="img/producto-althea.jpg" alt="Limpiador Dr. Althea" loading="lazy" width="265" height="265">
         </picture>
@@ -142,6 +168,7 @@
     data-categoria="limpiadores"
     data-marca="cosrx">
         <picture>
+            <source media="(max-width: 767px)" srcset="img/producto-salicylic.webp" type="image/webp">
             <source srcset="img/producto-salicylic.webp" type="image/webp">
             <img src="img/producto-salicylic.jpg" alt="Limpiador COSRX" loading="lazy" width="265" height="265">
         </picture>
@@ -152,6 +179,7 @@
     data-categoria="limpiadores"
     data-marca="mixsoon">
         <picture>
+            <source media="(max-width: 767px)" srcset="img/producto-mixsoon.webp" type="image/webp">
             <source srcset="img/producto-mixsoon.webp" type="image/webp">
             <img src="img/producto-mixsoon.jpg" alt="Limpiador mixsoon" loading="lazy" width="265" height="265">
         </picture>
@@ -165,14 +193,14 @@
 <footer>
     <section class="newsletter">
         <h2>Suscríbete a nuestro<br>newsletter.</h2>
-        <form class="formulario-newsletter">
+        <form class="formulario-newsletter" action="tienda.html" method="post">
             <label for="correo">
                 Recibe novedades, lanzamientos y promociones exclusivas.
             </label>
             <div class="campo-newsletter">
                 <input type="email" id="correo" name="correo"
                     placeholder="Correo electrónico" required>
-                <button type="submit">Suscribirme</button>
+                <button type="submit" disabled title="Suscribirme">Suscribirme</button>
             </div>
         </form>
     </section>

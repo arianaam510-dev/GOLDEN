@@ -62,6 +62,8 @@
             boton.classList.toggle("activo", guardado);
 
             boton.textContent = guardado ? "♥" : "♡";
+            // También se aplica al botón generado dinámicamente (revisión con ChatGPT).
+            boton.title = guardado ? "Quitar de favoritos" : "Guardar en favoritos";
 
             boton.setAttribute(
                 "aria-pressed",

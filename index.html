@@ -6,13 +6,26 @@
     <title>GOLDEN - Cosmética coreana</title>
     <!-- SEO: descripción de la página, revisada con ayuda de ChatGPT. -->
     <meta name="description" content="Descubre GOLDEN, una tienda de cosmética coreana con productos de limpieza, hidratación y protección solar para tu rutina facial.">
+    <!-- Open Graph y favicon: revisión de la rúbrica con ChatGPT. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GOLDEN">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="GOLDEN - Cosmética coreana">
+    <meta property="og:description" content="Descubre GOLDEN, una tienda de cosmética coreana con productos de limpieza, hidratación y protección solar para tu rutina facial.">
+    <meta property="og:url" content="https://arianaam510-dev.github.io/GOLDEN/">
+    <meta property="og:image" content="https://arianaam510-dev.github.io/GOLDEN/img/banner-principal.jpg">
+    <meta property="og:image:alt" content="GOLDEN: cosmética coreana">
+    <meta property="og:image:width" content="1398">
+    <meta property="og:image:height" content="604">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
 
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/main.css">
 
-    <script src="js/interacciones.js" defer></script>
+    <script src="js/interacciones.js?v=4" defer></script>
     <script src="js/contador.js" defer></script>
-    <script src="js/newsletter.js" defer></script>
+    <script src="js/newsletter.js?v=4" defer></script>
 </head>
 <body>
     <!-- Optimización de imágenes con apoyo de ChatGPT: picture, WebP y dimensiones, conservando el archivo original como alternativa. -->
@@ -21,30 +34,35 @@
         Envío gratuito en pedidos desde 20 €
     </p>
     <nav class="navegacion">
-        <a href="index.html" class="logo">
-            <img src="img/logo-golden.png" alt="Golden" width="458" height="82">
+        <a href="index.html" class="logo" title="Ir a la página de inicio">
+            <picture>
+                <source media="(max-width: 767px)" srcset="img/logo-golden.webp" type="image/webp">
+                <source srcset="img/logo-golden.webp" type="image/webp">
+                <img src="img/logo-golden.png" alt="Golden" width="458" height="82">
+            </picture>
         </a>
         <button class="menu-toggle" type="button"
             aria-expanded="false"
             aria-controls="menu-principal"
-            aria-label="Menú">
+            aria-label="Menú" title="Menú">
           ☰
 </button>
 
-<div class="menu" id="menu-principal">
-    <a href="index.html">Home</a>
-    <a href="tienda.html">Tienda</a>
-</div>
+<ul class="menu" id="menu-principal">
+                <li><a href="index.html" title="Ir a la página de inicio">Home</a></li>
+                <li><a href="tienda.html" title="Tienda">Tienda</a></li>
+            </ul>
         <div class="buscador">
             <img src="img/icono-busqueda.svg" alt="">
-            <input type="search" placeholder="Buscar" aria-label="Buscar">
+            <label class="solo-lector" for="busqueda-global">Buscar productos</label>
+            <input id="busqueda-global" type="search" placeholder="Buscar" aria-label="Buscar">
         </div>
         <div class="iconos">
-    <a href="tienda.html?favoritos=true" aria-label="Ver favoritos">
+    <a href="tienda.html?favoritos=true" aria-label="Ver favoritos" title="Ver favoritos">
         <img src="img/icono-favoritos.svg" alt="Favoritos">
     </a>
 
-    <a href="carrito.html">
+    <a href="carrito.html" title="Ver carrito">
         <img src="img/bolsa.svg" alt="Carrito">
     </a>
 
@@ -56,6 +74,7 @@
         <!-- SECTION 1: BANNER -->
        <section class="banner">
     <picture>
+        <source media="(max-width: 767px)" srcset="img/banner-principal-movil.webp" type="image/webp">
         <source srcset="img/banner-principal.webp" type="image/webp">
         <img id="imagen-banner" src="img/banner-principal.jpg" alt="Cuidado facial coreano" width="1398" height="604" fetchpriority="high">
     </picture>
@@ -68,27 +87,28 @@
             Descubre el cuidado coreano para una
             piel sana, equilibrada y luminosa.
         </p>
-        <a href="tienda.html" class="boton-banner">
+        <a href="tienda.html" class="boton-banner" title="Explorar tienda →">
             Explorar tienda →
         </a>
     </div>
     <!-- PEC 5: Slider interactivo. Área pulsable accesible ajustada con ayuda de ChatGPT. -->
     <div class="indicadores">
-    <button class="circulo activo" type="button" aria-label="Diapositiva 1" aria-current="true"></button>
-    <button class="circulo" type="button" aria-label="Diapositiva 2"></button>
-    <button class="circulo" type="button" aria-label="Diapositiva 3"></button>
+    <button class="circulo activo" type="button" aria-label="Diapositiva 1" aria-current="true" title="Diapositiva 1"></button>
+    <button class="circulo" type="button" aria-label="Diapositiva 2" title="Diapositiva 2"></button>
+    <button class="circulo" type="button" aria-label="Diapositiva 3" title="Diapositiva 3"></button>
 </div>
-    <button class="flecha izquierda" type="button" aria-label="Anterior">‹</button>
-    <button class="flecha derecha" type="button" aria-label="Siguiente">›</button>
+    <button class="flecha izquierda" type="button" aria-label="Anterior" title="Anterior">‹</button>
+    <button class="flecha derecha" type="button" aria-label="Siguiente" title="Siguiente">›</button>
 </section>
 <!-- SECTION 2: CATEGORÍAS -->
 <section class="categorias">
     <h2>Lo esencial para tu piel.</h2>
     <p>El cuidado diario, a tu manera.</p>
     <div class="contenedor-categorias">
-        <a href="tienda.html" class="tarjeta-categoria">
+        <a href="tienda.html" class="tarjeta-categoria" title="Explorar Limpiadores">
             <div class="foto-categoria">
                 <picture>
+                    <source media="(max-width: 767px)" srcset="img/categoria-limpiadores.webp" type="image/webp">
                     <source srcset="img/categoria-limpiadores.webp" type="image/webp">
                     <img src="img/categoria-limpiadores.jpg" alt="Limpiadores" loading="lazy" width="369" height="373">
                 </picture>
@@ -96,9 +116,10 @@
             </div>
             <h3>Limpiadores</h3>
         </a>
-        <a href="tienda.html" class="tarjeta-categoria">
+        <a href="tienda.html" class="tarjeta-categoria" title="Explorar Sérums">
             <div class="foto-categoria">
                 <picture>
+                    <source media="(max-width: 767px)" srcset="img/categoria-serums.webp" type="image/webp">
                     <source srcset="img/categoria-serums.webp" type="image/webp">
                     <img src="img/categoria-serums.jpg" alt="Sérums" loading="lazy" width="338" height="360">
                 </picture>
@@ -106,9 +127,10 @@
             </div>
             <h3>Sérums</h3>
         </a>
-        <a href="tienda.html" class="tarjeta-categoria">
+        <a href="tienda.html" class="tarjeta-categoria" title="Explorar Protección solar">
             <div class="foto-categoria">
                 <picture>
+                    <source media="(max-width: 767px)" srcset="img/categoria-protector.webp" type="image/webp">
                     <source srcset="img/categoria-protector.webp" type="image/webp">
                     <img src="img/categoria-protector.jpg" alt="Protección solar" loading="lazy" width="370" height="356">
                 </picture>
@@ -117,7 +139,7 @@
             <h3>Protección solar</h3>
         </a>
     </div>
-    <a href="tienda.html" class="boton-ver-todos">
+    <a href="tienda.html" class="boton-ver-todos" title="Explorar todos los productos">
         Explorar todos los productos
     </a>
     <!-- PEC 5: Filtrado por categorías -->
@@ -129,13 +151,14 @@
             <h2>Favoritos del mes.</h2>
             <p>Nuestra selección de cosmética coreana.</p>
         </div>
-        <a href="tienda.html" class="boton-ver-todos">
+        <a href="tienda.html" class="boton-ver-todos" title="Ver todos">
             Ver todos
         </a>
     </div>
     <div class="contenedor-productos">
         <article class="tarjeta-producto">
              <picture>
+                 <source media="(max-width: 767px)" srcset="img/anua-toner.webp" type="image/webp">
                  <source srcset="img/anua-toner.webp" type="image/webp">
                  <img src="img/anua-toner.png" alt="Anua" loading="lazy" width="368" height="521">
              </picture>
@@ -149,6 +172,7 @@
         </article>
         <article class="tarjeta-producto">
             <picture>
+                <source media="(max-width: 767px)" srcset="img/torriden-serum.webp" type="image/webp">
                 <source srcset="img/torriden-serum.webp" type="image/webp">
                 <img src="img/torriden-serum.jpg" alt="Torriden" loading="lazy" width="368" height="521">
             </picture>
@@ -162,6 +186,7 @@
         </article>
         <article class="tarjeta-producto">
             <picture>
+                <source media="(max-width: 767px)" srcset="img/laneige-mascarilla.webp" type="image/webp">
                 <source srcset="img/laneige-mascarilla.webp" type="image/webp">
                 <img src="img/laneige-mascarilla.jpg" alt="Laneige" loading="lazy" width="368" height="521">
             </picture>
@@ -179,14 +204,14 @@
     <footer>
     <section class="newsletter">
         <h2>Suscríbete a nuestro<br>newsletter.</h2>
-        <form class="formulario-newsletter">
+        <form class="formulario-newsletter" action="index.html" method="post">
             <label for="correo">
                 Recibe novedades, lanzamientos y promociones exclusivas.
             </label>
             <div class="campo-newsletter">
                 <input type="email" id="correo" name="correo"
                     placeholder="Correo electrónico" required>
-                <button type="submit">Suscribirme</button>
+                <button type="submit" disabled title="Suscribirme">Suscribirme</button>
             </div>
         </form>
     </section>

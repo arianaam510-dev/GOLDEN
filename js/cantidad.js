@@ -17,12 +17,12 @@
             restar.disabled = cantidad === 1;
         }
 
-        sumar.addEventListener("click", () => {
+        sumar.addEventListener("click", function aumentarCantidad() {
             cantidad++;
             actualizarCantidad();
         });
 
-        restar.addEventListener("click", () => {
+        restar.addEventListener("click", function disminuirCantidad() {
             if (cantidad > 1) {
                 cantidad--;
                 actualizarCantidad();
@@ -31,7 +31,7 @@
 
         // GUARDAR PRODUCTO EN EL CARRITO
 
-        botonCarro.addEventListener("click", () => {
+        botonCarro.addEventListener("click", function agregarAlCarrito() {
 
             const carrito = JSON.parse(
                 localStorage.getItem("golden-carrito")
@@ -46,6 +46,8 @@
                 "golden-carrito",
                 JSON.stringify(carrito)
             );
+            // El botón guarda la selección y navega al carrito (revisión con ChatGPT).
+            window.location.href = "carrito.html";
         });
 
         actualizarCantidad();

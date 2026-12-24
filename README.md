@@ -241,3 +241,18 @@ Ante la interrupción del validador web de W3C, se utilizó Nu HTML Checker 26.1
 Con ayuda de ChatGPT (solicitud de corrección en bloque del diagnóstico), se normalizaron los nombres de las imágenes con espacios y se actualizaron sus rutas HTML y JS; se corrigieron los encabezados del carrito y los contenedores de maquetación de la ficha de producto. Los cambios conservan los mismos recursos gráficos y estilos visuales. Se debe revisar la versión publicada y documentar estas modificaciones asistidas por IA en la memoria, con la aprobación del profesor en los términos exigidos en el proyecto final.
 
 Revalidación de la copia corregida: 0 errores y 0 advertencias en los cinco archivos HTML, 0 errores ni advertencias en los seis CSS y sintaxis válida en los nueve scripts JavaScript. No se detectaron referencias locales rotas en los HTML. Queda pendiente la comprobación visual en los navegadores requeridos de la versión publicada.
+
+
+## Revisión de la rúbrica de evaluación (24/12/2026)
+
+En la versión auditada anterior, la página de inicio obtuvo 100/100/100/100 en escritorio y 99/100/100/100 en móvil (rendimiento, accesibilidad, buenas prácticas, SEO): https://pagespeed.web.dev/analysis/https-arianaam510-dev-github-io-GOLDEN/v9l1zp8povzsm7ddobzf3g?form_factor=mobile. Son resultados de esa revisión, no una medición de todos los archivos ni de esta última actualización.
+
+Solicitud a ChatGPT: revisar las capturas de la rúbrica de Classroom y corregir en bloque los requisitos pendientes sin rediseñar la web ni añadir backend. Cambios asistidos:
+
+- Open Graph específico por página, URL e imagen de vista previa y favicon a partir del logotipo original.
+- Atributos title en enlaces y botones, incluidos los botones de favoritos generados desde JavaScript; etiquetas asociadas al buscador y al código promocional. Listas semánticas en el menú y los filtros.
+- Atributos action y method en los siete formularios; los manejadores de JavaScript impiden el envío real. Los botones de envío sólo se habilitan cuando su manejador simulado está preparado. No se conectan servicios ni backend.
+- Reducción de los cuatro JPG/WebP que superaban los 2000 px. Fuentes WebP con media query de 767 px y alternativas en tamaño adecuado cuando reducen peso, manteniendo JPG/PNG de respaldo; las imágenes pequeñas reutilizan su WebP y los iconos SVG se mantienen vectoriales. El carrusel y la galería sincronizan las fuentes, y la ampliación utiliza la imagen de mayor resolución.
+- Estados hover/active y foco visible en CSS y Sass; la acción de añadir al carrito utiliza un botón semántico y conserva el almacenamiento y la navegación. Se identificaron manejadores por nombre en las interacciones principales.
+
+Comprobaciones locales con Nu HTML Checker 26.12.22: cero errores y advertencias en los cinco HTML y los seis CSS. Verificación de sintaxis de JavaScript con Node, atributos, rutas de recursos, pesos y dimensiones de imágenes; pruebas simuladas de la lógica del carrusel, galería, cantidades y almacenamiento/navegación del carrito. No se ha realizado una prueba visual completa ni una nueva medición de Lighthouse de esta versión: quedan pendientes la comprobación en navegador, dispositivos físicos y navegadores exigidos por CEI, y la confirmación del profesor de las partes asistidas por IA.
