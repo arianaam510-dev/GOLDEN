@@ -232,3 +232,12 @@ La nueva auditoría de Lighthouse y la validación W3C deben realizarse después
 ### Comprobaciones de esta copia
 
 Se revisaron las referencias locales y las dimensiones de las 22 etiquetas picture, las metadescripciones de las cinco páginas y la sintaxis de los scripts con Node. Se realizaron pruebas de lógica simulada de cambio de fuente del carrusel, galería y ampliación de imagen; no sustituyen una prueba de navegador real. Los siete archivos rasterizados de la página de inicio suman 1.608.063 bytes en los formatos de partida y 100.622 bytes en sus versiones WebP (reducción del 93,7 % del peso de esos archivos, no del sitio completo). Pendientes: verificación visual y de interacciones en navegador, W3C y nueva auditoría de Lighthouse.
+
+
+## Validación HTML y CSS (24/12/2026)
+
+Ante la interrupción del validador web de W3C, se utilizó Nu HTML Checker 26.12.22 de forma local. El diagnóstico inicial fue de 17 errores y 2 advertencias en los cinco HTML, y 0 errores en los seis CSS.
+
+Con ayuda de ChatGPT (solicitud de corrección en bloque del diagnóstico), se normalizaron los nombres de las imágenes con espacios y se actualizaron sus rutas HTML y JS; se corrigieron los encabezados del carrito y los contenedores de maquetación de la ficha de producto. Los cambios conservan los mismos recursos gráficos y estilos visuales. Se debe revisar la versión publicada y documentar estas modificaciones asistidas por IA en la memoria, con la aprobación del profesor en los términos exigidos en el proyecto final.
+
+Revalidación de la copia corregida: 0 errores y 0 advertencias en los cinco archivos HTML, 0 errores ni advertencias en los seis CSS y sintaxis válida en los nueve scripts JavaScript. No se detectaron referencias locales rotas en los HTML. Queda pendiente la comprobación visual en los navegadores requeridos de la versión publicada.

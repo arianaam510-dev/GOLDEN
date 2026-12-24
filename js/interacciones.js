@@ -70,7 +70,7 @@ if (document.querySelector(".catalogo")) {
     const banner = document.querySelector(".banner");
 
     const imagenes = [
-        "img/banner principal.jpg",
+        "img/banner-principal.jpg",
         "img/banner_2.jpg",
         "img/banner_3.jpg"
     ];

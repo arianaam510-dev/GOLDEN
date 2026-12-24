@@ -533,7 +533,7 @@
   .datos-producto {
     min-width: 0;
   }
-  .datos-producto h3 {
+  .datos-producto h2 {
     font-size: 15px;
     overflow-wrap: anywhere;
   }
