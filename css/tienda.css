@@ -5,7 +5,7 @@
 }
 
 body {
-    background-color: #F8F5ED;
+    background-color: var(--color-fondo);
     font-family: 'Manrope', sans-serif;
 }
 
@@ -13,42 +13,42 @@ body {
 /* PÁGINA TIENDA */
 
 .tienda {
-    padding: 30px 10%;
+    padding: 1.875rem 10%;
 }
 
 .tienda h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
+    font-size: 2rem;
+    margin-bottom: 0.625rem;
 }
 
 .tienda p {
-    color: #666;
-    font-size: 16px;
-    max-width: 500px;
+    color: var(--color-texto-secundario);
+    font-size: 1rem;
+    max-width: 31.25rem;
 }
 
 .catalogo {
     display: flex;
-    gap: 30px;
-    margin-top: 60px;
+    gap: 1.875rem;
+    margin-top: 3.75rem;
 }
 
 
 /* FILTROS */
 
 .filtros h2 {
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 .filtros h3 {
-    font-size: 14px;
-    margin: 25px 0 15px;
+    font-size: 0.875rem;
+    margin: 1.5625rem 0 0.9375rem;
 }
 
 .filtros label {
     display: block;
-    font-size: 13px;
-    margin-bottom: 10px;
+    font-size: 0.8125rem;
+    margin-bottom: 0.625rem;
 }
 
 
@@ -58,7 +58,7 @@ body {
     width: 75%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px 15px;
+    gap: 1.875rem 0.9375rem;
 }
 
 .producto {
@@ -71,23 +71,23 @@ body {
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-radius: 15px;
+    border-radius: 0.9375rem;
 }
 
 .producto h3 {
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.4;
-    margin-top: 12px;
+    margin-top: 0.75rem;
 }
 
 .producto p {
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .producto a {
     display: block;
-    color: black;
+    color: var(--color-negro);
     text-decoration: none;
 }
 
@@ -98,8 +98,8 @@ body {
     grid-column: 1 / -1;
     text-align: center;
     max-width: none;
-    padding: 40px 20px;
-    color: #405647;
+    padding: 2.5rem 1.25rem;
+    color: var(--color-primario);
 }
 
 .productos .producto[hidden],
@@ -112,16 +112,16 @@ body {
 
 .productos .boton-favorito {
     position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 40px;
-    height: 40px;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
     padding: 0;
-    border: 1px solid #E2E5DA;
+    border: 0.0625rem solid var(--color-secundario);
     border-radius: 50%;
-    background-color: #FFFFFF;
-    color: #405647;
-    font-size: 24px;
+    background-color: var(--color-blanco);
+    color: var(--color-primario);
+    font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;
     display: grid;
@@ -131,16 +131,16 @@ body {
 }
 
 .productos .boton-favorito:hover {
-    background-color: #E2E5DA;
+    background-color: var(--color-secundario);
 }
 
 .productos .boton-favorito.activo {
-    background-color: #405647;
-    color: #FFFFFF;
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
 }
 
 .productos .boton-favorito:focus-visible {
-    outline: 2px solid #405647;
-    outline-offset: 3px;
+    outline: 0.125rem solid var(--color-primario);
+    outline-offset: 0.1875rem;
 }
 /* height: auto mantiene la proporción CSS tras añadir dimensiones HTML (apoyo de ChatGPT). */

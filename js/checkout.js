@@ -94,7 +94,7 @@
 
     if (formulario && confirmacion) {
 
-        formulario.addEventListener("submit", evento => {
+        formulario.addEventListener("submit", function confirmarPedido(evento) {
 
             evento.preventDefault();
 
@@ -116,7 +116,7 @@
 
             confirmacion.showModal();
 
-            confirmacion.addEventListener("close", () => {
+            confirmacion.addEventListener("close", function volverAlInicio() {
                 window.location.href = "index.html";
             }, { once: true });
 

@@ -30,7 +30,7 @@
 <body>
     <!-- Optimización de imágenes con apoyo de ChatGPT: picture, WebP y dimensiones, conservando el archivo original como alternativa. -->
    <header>
-    <p class="barra-verde" style="color: white;">
+    <p class="barra-verde">
         Envío gratuito en pedidos desde 20 €
     </p>
     <nav class="navegacion">
@@ -53,17 +53,17 @@
                 <li><a href="tienda.html" title="Tienda">Tienda</a></li>
             </ul>
         <div class="buscador">
-            <img src="img/icono-busqueda.svg" alt="">
+            <svg class="icono-svg" aria-hidden="true" focusable="false"><use href="img/iconos.svg#busqueda"></use></svg>
             <label class="solo-lector" for="busqueda-global">Buscar productos</label>
             <input id="busqueda-global" type="search" placeholder="Buscar" aria-label="Buscar">
         </div>
         <div class="iconos">
     <a href="tienda.html?favoritos=true" aria-label="Ver favoritos" title="Ver favoritos">
-        <img src="img/icono-favoritos.svg" alt="Favoritos">
+        <svg class="icono-svg" aria-hidden="true" focusable="false"><use href="img/iconos.svg#favoritos"></use></svg>
     </a>
 
-    <a href="carrito.html" title="Ver carrito">
-        <img src="img/bolsa.svg" alt="Carrito">
+    <a href="carrito.html" title="Ver carrito" aria-label="Ver carrito">
+        <svg class="icono-svg" aria-hidden="true" focusable="false"><use href="img/iconos.svg#bolsa"></use></svg>
     </a>
 
     <span>2</span>

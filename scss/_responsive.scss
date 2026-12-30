@@ -3,10 +3,10 @@
 
 .menu-toggle {
     display: none;
-    background: transparent;
+    background: var(--color-transparente);
     border: none;
-    font-size: 24px;
-    color: #405647;
+    font-size: 1.5rem;
+    color: var(--color-primario);
     cursor: pointer;
 }
 
@@ -16,9 +16,9 @@
 
     .navegacion {
         height: auto;
-        padding: 15px 5%;
+        padding: 0.9375rem 5%;
         flex-wrap: wrap;
-        gap: 15px;
+        gap: 0.9375rem;
     }
 
     .menu-toggle {
@@ -30,7 +30,7 @@
         width: 100%;
         flex-direction: column;
         order: 4;
-        gap: 15px;
+        gap: 0.9375rem;
     }
 
     .navegacion.menu-listo .menu {
@@ -52,7 +52,7 @@
 
     .banner {
         height: auto;
-        padding-bottom: 80px;
+        padding-bottom: 5rem;
     }
     .banner > img,
     .banner > picture > img {
@@ -67,40 +67,40 @@
         position: static;
         transform: none;
         width: 100%;
-        padding: 24px 5%;
+        padding: 1.5rem 5%;
     }
     .contenido h1 {
-        font-size: 32px;
-        letter-spacing: -1px;
-        margin: 15px 0;
+        font-size: 2rem;
+        letter-spacing: -0.0625rem;
+        margin: 0.9375rem 0;
     }
     .contenido p {
         width: 100%;
         max-width: 100%;
-        font-size: 14px;
+        font-size: 0.875rem;
     }
     .etiqueta-banner {
-        font-size: 10px;
-        letter-spacing: 2px;
+        font-size: 0.625rem;
+        letter-spacing: 0.125rem;
     }
     .boton-banner {
-        margin-top: 20px;
-        padding: 12px 20px;
+        margin-top: 1.25rem;
+        padding: 0.75rem 1.25rem;
     }
     .indicadores {
         left: 5%;
-        bottom: 28px;
+        bottom: 1.75rem;
     }
     .flecha {
-        width: 44px;
-        height: 44px;
-        bottom: 20px;
+        width: 2.75rem;
+        height: 2.75rem;
+        bottom: 1.25rem;
     }
     .izquierda {
-        right: 76px;
+        right: 4.75rem;
     }
     .derecha {
-        right: 20px;
+        right: 1.25rem;
     }
 }
 // SLIDER 2 EN ESCRITORIO
@@ -121,14 +121,14 @@
 @media (max-width: 767px) {
 
     .categorias {
-        padding: 40px 5%;
+        padding: 2.5rem 5%;
     }
     .categorias h2 {
-        font-size: 24px;
+        font-size: 1.5rem;
     }
     .contenedor-categorias {
         grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
+        gap: 1.25rem;
     }
     .tarjeta-categoria img {
         height: auto;
@@ -141,23 +141,23 @@
 @media (max-width: 767px) {
 
     .productos-destacados {
-        padding: 40px 5%;
+        padding: 2.5rem 5%;
     }
     .cabecera-productos {
         flex-direction: column;
         align-items: flex-start;
-        gap: 15px;
+        gap: 0.9375rem;
     }
     .cabecera-productos h2 {
-        font-size: 24px;
+        font-size: 1.5rem;
     }
     .boton-ver-todos {
         white-space: nowrap;
-        padding: 10px 20px;
+        padding: 0.625rem 1.25rem;
     }
     .contenedor-productos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 0.75rem;
     }
     .tarjeta-producto {
         min-width: 0;
@@ -169,21 +169,21 @@
         object-fit: cover;
     }
     .info-producto {
-        padding: 12px;
+        padding: 0.75rem;
     }
     .marca-precio {
         flex-wrap: wrap;
-        gap: 5px;
+        gap: 0.3125rem;
     }
     .marca-precio h3,
     .marca-precio span {
-        font-size: 12px;
+        font-size: 0.75rem;
     }
     .marca-precio span {
         white-space: nowrap;
     }
     .info-producto p {
-        font-size: 14px;
+        font-size: 0.875rem;
         overflow-wrap: anywhere;
     }
 }
@@ -194,11 +194,11 @@
     .newsletter {
         flex-direction: column;
         align-items: flex-start;
-        padding: 40px 5%;
-        gap: 20px;
+        padding: 2.5rem 5%;
+        gap: 1.25rem;
     }
     .newsletter h2 {
-        font-size: 24px;
+        font-size: 1.5rem;
     }
     .newsletter form {
         width: 100%;
@@ -206,15 +206,15 @@
     }
     .campo-newsletter {
         flex-direction: column;
-        gap: 12px;
+        gap: 0.75rem;
     }
     .campo-newsletter input,
     .campo-newsletter button {
         width: 100%;
     }
     .copyright {
-        font-size: 12px;
-        padding: 20px 5%;
+        font-size: 0.75rem;
+        padding: 1.25rem 5%;
         text-align: center;
         line-height: 1.5;
     }
@@ -224,18 +224,18 @@
 @media (max-width: 767px) {
 
     .tienda {
-        padding: 30px 5%;
+        padding: 1.875rem 5%;
     }
     .tienda h1 {
-        font-size: 26px;
+        font-size: 1.625rem;
     }
     .tienda p {
-        font-size: 14px;
+        font-size: 0.875rem;
     }
     .tienda .catalogo {
         flex-direction: column;
-        gap: 25px;
-        margin-top: 30px;
+        gap: 1.5625rem;
+        margin-top: 1.875rem;
     }
     .catalogo .filtros {
         width: 100%;
@@ -244,8 +244,8 @@
     .filtros label {
         display: flex;
         align-items: center;
-        gap: 8px;
-        margin-bottom: 12px;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
     }
     .filtros input {
         flex-shrink: 0;
@@ -253,7 +253,7 @@
     .catalogo .productos {
         width: 100%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px 12px;
+        gap: 1.25rem 0.75rem;
     }
     .producto {
         min-width: 0;
@@ -266,7 +266,7 @@
         object-fit: cover;
     }
     .producto h3 {
-        font-size: 14px;
+        font-size: 0.875rem;
         overflow-wrap: anywhere;
     }
 }
@@ -281,10 +281,10 @@
     .catalogo.filtros-listos .boton-filtros {
         display: block;
         width: 100%;
-        padding: 14px;
-        border: 1px solid currentColor;
-        border-radius: 8px;
-        background: transparent;
+        padding: 0.875rem;
+        border: 0.0625rem solid currentColor;
+        border-radius: 0.5rem;
+        background: var(--color-transparente);
         font-family: inherit;
         color: inherit;
         cursor: pointer;
@@ -308,13 +308,13 @@
     }
 
     .banner[data-slide="1"] h1 {
-        font-size: clamp(24px, 3vw, 44px);
-        margin: 10px 0;
+        font-size: clamp(1.5rem, 3vw, 2.75rem);
+        margin: 0.625rem 0;
     }
 
     .banner[data-slide="1"] .boton-banner {
-        margin-top: 12px;
-        padding: 10px 24px;
+        margin-top: 0.75rem;
+        padding: 0.625rem 1.5rem;
     }
 }
 
@@ -323,15 +323,15 @@
 @media (max-width: 767px) {
 
     .pagina-producto {
-        padding: 25px 5%;
+        padding: 1.5625rem 5%;
     }
     .ficha-producto {
         grid-template-columns: minmax(0, 1fr);
-        gap: 30px;
+        gap: 1.875rem;
     }
     .galeria {
         grid-template-columns: minmax(0, 1fr);
-        gap: 15px;
+        gap: 0.9375rem;
         min-width: 0;
     }
     .imagen-principal {
@@ -348,7 +348,7 @@
     }
     .galeria .miniaturas {
         flex-direction: row;
-        gap: 8px;
+        gap: 0.5rem;
         width: 100%;
     }
     .miniaturas button {
@@ -367,22 +367,22 @@
         min-width: 0;
     }
     .detalle-producto h1 {
-        font-size: 28px;
+        font-size: 1.75rem;
         line-height: 1.2;
         overflow-wrap: anywhere;
     }
     .precio-producto {
-        font-size: 24px;
+        font-size: 1.5rem;
     }
     .descripcion-producto {
-        font-size: 14px;
+        font-size: 0.875rem;
         line-height: 1.6;
     }
     .caracteristicas {
         flex-wrap: wrap;
     }
     .boton-carro {
-        font-size: 16px;
+        font-size: 1rem;
     }
 }
 // CARRITO RESPONSIVE
@@ -391,8 +391,8 @@
 
     .carrito {
         grid-template-columns: minmax(0, 1fr);
-        padding: 25px 5%;
-        gap: 30px;
+        padding: 1.5625rem 5%;
+        gap: 1.875rem;
     }
 
     .lista-carrito {
@@ -400,13 +400,13 @@
     }
 
     .lista-carrito h1 {
-        font-size: 28px;
+        font-size: 1.75rem;
     }
 
     .carrito .producto-carrito {
         display: grid;
-        grid-template-columns: 90px minmax(0, 1fr);
-        gap: 15px;
+        grid-template-columns: 5.625rem minmax(0, 1fr);
+        gap: 0.9375rem;
         align-items: start;
     }
 
@@ -423,7 +423,7 @@
     }
 
     .datos-producto h2 {
-        font-size: 15px;
+        font-size: 0.9375rem;
         overflow-wrap: anywhere;
     }
 
@@ -433,14 +433,14 @@
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
-        gap: 12px;
+        gap: 0.75rem;
     }
 
     .orden {
         width: 100%;
         min-width: 0;
         box-sizing: border-box;
-        padding: 20px;
+        padding: 1.25rem;
     }
 
     .orden input {
@@ -449,7 +449,7 @@
     }
 
     .orden h2 {
-        font-size: 22px;
+        font-size: 1.375rem;
     }
 }
 // CHECKOUT RESPONSIVE
@@ -458,8 +458,8 @@
 
     .checkout {
         grid-template-columns: minmax(0, 1fr);
-        padding: 25px 5%;
-        gap: 30px;
+        padding: 1.5625rem 5%;
+        gap: 1.875rem;
     }
 
     .datos-envio {
@@ -467,12 +467,12 @@
     }
 
     .datos-envio h1 {
-        font-size: 32px;
+        font-size: 2rem;
         line-height: 1.2;
     }
 
     .datos-envio h2 {
-        font-size: 22px;
+        font-size: 1.375rem;
     }
 
     .formulario-envio {
@@ -482,7 +482,7 @@
     .formulario-envio .fila {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: 15px;
+        gap: 0.9375rem;
     }
 
     .formulario-envio input,
@@ -498,22 +498,22 @@
     .resumen-pedido {
         width: 100%;
         min-width: 0;
-        padding: 20px;
+        padding: 1.25rem;
         box-sizing: border-box;
     }
 
     .producto-resumen {
-        gap: 15px;
+        gap: 0.9375rem;
     }
 
     .producto-resumen img {
-        width: 80px;
+        width: 5rem;
         height: auto;
         object-fit: contain;
     }
 
     .producto-resumen h3 {
-        font-size: 15px;
+        font-size: 0.9375rem;
         overflow-wrap: anywhere;
     }
 }

@@ -78,7 +78,7 @@
 
     botones.forEach(boton => {
 
-        boton.addEventListener("click", () => {
+        boton.addEventListener("click", function alternarFavorito() {
 
             const id = boton.dataset.favorito;
 

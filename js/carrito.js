@@ -119,7 +119,7 @@
 
         }
 
-        formularioPromocion.addEventListener("submit", evento => {
+        formularioPromocion.addEventListener("submit", function aplicarPromocion(evento) {
 
             evento.preventDefault();
 
@@ -186,7 +186,7 @@
 
         }
 
-        botones[0].addEventListener("click", () => {
+        botones[0].addEventListener("click", function restarUnidad() {
 
             if (carrito[id] > 1) {
 
@@ -199,7 +199,7 @@
 
         });
 
-        botones[1].addEventListener("click", () => {
+        botones[1].addEventListener("click", function sumarUnidad() {
 
             carrito[id]++;
 
@@ -208,7 +208,7 @@
 
         });
 
-        quitar.addEventListener("click", () => {
+        quitar.addEventListener("click", function quitarProducto() {
 
             carrito[id] = 0;
 

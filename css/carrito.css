@@ -4,53 +4,53 @@
     box-sizing: border-box;
 }
 body {
-    background-color: #F8F5ED;
+    background-color: var(--color-fondo);
     font-family: 'Manrope', sans-serif;
 }
 /* CONTENEDOR PRINCIPAL */
 .carrito {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
-    gap: 50px;
-    padding: 50px 10% 80px;
+    gap: 3.125rem;
+    padding: 3.125rem 10% 5rem;
     align-items: start;
 }
 .carrito h1 {
-    font-size: 32px;
-    color: #405647;
+    font-size: 2rem;
+    color: var(--color-primario);
 }
 .subtitulo {
-    color: #666666;
-    margin: 10px 0 20px;
+    color: var(--color-texto-secundario);
+    margin: 0.625rem 0 1.25rem;
 }
 /* PRODUCTOS */
 .producto-carrito {
     display: flex;
-    gap: 20px;
-    padding: 25px 0;
-    border-bottom: 1px solid #BDBDBD;
+    gap: 1.25rem;
+    padding: 1.5625rem 0;
+    border-bottom: 0.0625rem solid var(--color-borde-claro);
 }
 .producto-carrito img {
-    width: 120px;
-    height: 120px;
+    width: 7.5rem;
+    height: 7.5rem;
     object-fit: contain;
-    background-color: white;
+    background-color: var(--color-blanco);
 }
 .datos-producto {
     flex: 1;
 }
 .datos-producto h2 {
-    font-size: 15px;
-    margin: 5px 0;
+    font-size: 0.9375rem;
+    margin: 0.3125rem 0;
 }
 .datos-producto p {
-    font-size: 13px;
-    color: #666666;
+    font-size: 0.8125rem;
+    color: var(--color-texto-secundario);
 }
 .datos-producto strong {
     display: block;
-    font-size: 20px;
-    margin-top: 10px;
+    font-size: 1.25rem;
+    margin-top: 0.625rem;
 }
 /* CONTROLES */
 .controles {
@@ -62,52 +62,52 @@ body {
 .cantidad {
     display: flex;
     align-items: center;
-    gap: 15px;
-    border: 1px solid #405647;
-    border-radius: 50px;
-    padding: 10px 15px;
+    gap: 0.9375rem;
+    border: 0.0625rem solid var(--color-primario);
+    border-radius: 3.125rem;
+    padding: 0.625rem 0.9375rem;
 }
 .cantidad button,
 .quitar {
-    background: transparent;
+    background: var(--color-transparente);
     border: none;
     cursor: pointer;
     font-family: inherit;
 }
 .quitar,
 .seguir-comprando {
-    color: #405647;
+    color: var(--color-primario);
     text-decoration: underline;
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 .seguir-comprando {
     display: inline-block;
-    margin-top: 25px;
+    margin-top: 1.5625rem;
 }
 /* RESUMEN DEL PEDIDO */
 .orden {
-    background-color: #E2E5DA;
-    padding: 25px;
+    background-color: var(--color-secundario);
+    padding: 1.5625rem;
 }
 .orden h2 {
-    font-size: 22px;
-    color: #405647;
-    margin-bottom: 25px;
+    font-size: 1.375rem;
+    color: var(--color-primario);
+    margin-bottom: 1.5625rem;
 }
 .orden input {
     width: 100%;
-    padding: 12px;
-    background: transparent;
-    border-radius: 8px;
-    border: 1px solid #999999;
+    padding: 0.75rem;
+    background: var(--color-transparente);
+    border-radius: 0.5rem;
+    border: 0.0625rem solid var(--color-borde);
     font-family: inherit;
 }
 .resumen {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 15px;
-    margin: 25px 0;
-    font-size: 14px;
+    gap: 0.9375rem;
+    margin: 1.5625rem 0;
+    font-size: 0.875rem;
 }
 .resumen dd {
     text-align: right;
@@ -115,47 +115,47 @@ body {
 .total {
     display: flex;
     justify-content: space-between;
-    border-top: 1px solid #405647;
-    padding: 20px 0;
+    border-top: 0.0625rem solid var(--color-primario);
+    padding: 1.25rem 0;
 }
 /* BOTÓN DE PAGO */
 .boton-pago {
     display: block;
-    background-color: #405647;
-    color: white;
-    padding: 15px;
-    border-radius: 50px;
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    padding: 0.9375rem;
+    border-radius: 3.125rem;
     text-decoration: none;
     text-align: center;
-    transition: 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 }
 .boton-pago:hover {
-    background-color: #948263;
+    background-color: var(--color-primario);
 }
 /* RESUMEN DE PRECIOS */
 .fila-orden {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
-    font-size: 13px;
-    margin-bottom: 15px;
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+    margin-bottom: 0.9375rem;
 }
 .total {
-    border-top: 1px solid #555;
-    padding-top: 15px;
+    border-top: 0.0625rem solid var(--color-texto-gris);
+    padding-top: 0.9375rem;
 }
 /* BOTÓN CONTINUAR EL PAGO */
 .boton-pago {
     display: block;
     width: 100%;
-    padding: 15px;
-    margin-top: 25px;
-    background: #948263;
-    color: white;
-    border-radius: 50px;
+    padding: 0.9375rem;
+    margin-top: 1.5625rem;
+    background: var(--color-beige-contraste);
+    color: var(--color-blanco);
+    border-radius: 3.125rem;
     text-align: center;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 0.875rem;
     cursor: pointer;
 }
 /* SECTION 4: NEWSLETTER */
@@ -164,11 +164,11 @@ body {
     justify-content: space-between;
     align-items: center;
     margin: 0 5%;
-    padding: 70px 5%;
-    border-top: 1px solid #999;
+    padding: 4.375rem 5%;
+    border-top: 0.0625rem solid var(--color-borde);
 }
 .newsletter h2 {
-    font-size: 28px;
+    font-size: 1.75rem;
     font-weight: 500;
 }
 .newsletter form {
@@ -176,103 +176,103 @@ body {
 }
 .newsletter label {
     display: block;
-    font-size: 12px;
-    margin-bottom: 10px;
+    font-size: 0.75rem;
+    margin-bottom: 0.625rem;
 }
 .newsletter input,
 .newsletter button {
-    padding: 12px;
+    padding: 0.75rem;
 }
 .newsletter input {
-    border: 1px solid #999;
-    background: transparent;
+    border: 0.0625rem solid var(--color-borde);
+    background: var(--color-transparente);
 }
 .newsletter button {
-    background: #405647;
-    color: white;
+    background: var(--color-primario);
+    color: var(--color-blanco);
     border: 0;
 }
 /* PEC 5: CÓDIGO PROMOCIONAL */
 
 .aplicar-codigo {
     width: 100%;
-    padding: 10px;
-    margin-top: 10px;
-    border: 1px solid #405647;
-    border-radius: 8px;
-    background: transparent;
-    color: #405647;
+    padding: 0.625rem;
+    margin-top: 0.625rem;
+    border: 0.0625rem solid var(--color-primario);
+    border-radius: 0.5rem;
+    background: var(--color-transparente);
+    color: var(--color-primario);
     font-family: inherit;
     cursor: pointer;
-    transition: 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 }
 .aplicar-codigo:hover {
-    background: #405647;
-    color: white;
+    background: var(--color-primario);
+    color: var(--color-blanco);
 }
 #mensaje-promocion {
-    font-size: 13px;
-    color: #405647;
-    margin-top: 10px;
+    font-size: 0.8125rem;
+    color: var(--color-primario);
+    margin-top: 0.625rem;
 }
 /* CÓDIGO PROMOCIONAL */
 
 #formulario-promocion {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 #formulario-promocion .aplicar-codigo {
     width: 100%;
-    padding: 12px;
-    background: transparent;
-    border: 1px solid #405647;
-    border-radius: 8px;
-    color: #405647;
+    padding: 0.75rem;
+    background: var(--color-transparente);
+    border: 0.0625rem solid var(--color-primario);
+    border-radius: 0.5rem;
+    color: var(--color-primario);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 0.875rem;
     cursor: pointer;
-    transition: 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 #formulario-promocion .aplicar-codigo:hover {
-    background: #405647;
-    color: white;
+    background: var(--color-primario);
+    color: var(--color-blanco);
 }
 
 #mensaje-promocion {
-    font-size: 13px;
-    color: #405647;
+    font-size: 0.8125rem;
+    color: var(--color-primario);
 }
 /* CÓDIGO PROMOCIONAL */
 
 #formulario-promocion {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 .aplicar-codigo {
     width: 100%;
-    padding: 12px;
-    background: transparent;
-    border: 1px solid #405647;
-    border-radius: 8px;
-    color: #405647;
+    padding: 0.75rem;
+    background: var(--color-transparente);
+    border: 0.0625rem solid var(--color-primario);
+    border-radius: 0.5rem;
+    color: var(--color-primario);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 0.875rem;
     cursor: pointer;
 }
 
 .aplicar-codigo:hover {
-    background: #405647;
-    color: white;
+    background: var(--color-primario);
+    color: var(--color-blanco);
 }
 
 #mensaje-promocion {
-    font-size: 13px;
-    color: #405647;
+    font-size: 0.8125rem;
+    color: var(--color-primario);
 }
 
 /* Evita que el nuevo contenedor picture se comprima en el flex (apoyo de ChatGPT). */

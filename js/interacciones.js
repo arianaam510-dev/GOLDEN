@@ -163,7 +163,7 @@ if (document.querySelector(".catalogo")) {
 
         indicadores.forEach((indicador, posicion) => {
 
-            indicador.addEventListener("click", () => {
+            indicador.addEventListener("click", function elegirDiapositiva() {
                 cambiarBanner(posicion);
             });
 
@@ -292,7 +292,7 @@ if (document.querySelector(".catalogo")) {
 
         miniaturas.forEach(boton => {
 
-            boton.addEventListener("click", () => {
+            boton.addEventListener("click", function seleccionarFoto() {
 
                 const imagen = boton.querySelector("img");
 
@@ -312,6 +312,31 @@ if (document.querySelector(".catalogo")) {
 
             });
         });
+    }
+
+    // Compartir la ficha existente: menú nativo o copia del enlace.
+    const botonCompartir = document.querySelector(".boton-compartir");
+
+    async function compartirProducto() {
+        const url = window.location.href;
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: document.title, url });
+                return;
+            } catch (error) {
+                if (error.name === "AbortError") return;
+            }
+        }
+        try {
+            await navigator.clipboard.writeText(url);
+            alert("Enlace copiado.");
+        } catch {
+            prompt("Copia el enlace del producto:", url);
+        }
+    }
+
+    if (botonCompartir) {
+        botonCompartir.addEventListener("click", compartirProducto);
     }
 
 })();

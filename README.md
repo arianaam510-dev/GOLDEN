@@ -256,3 +256,22 @@ Solicitud a ChatGPT: revisar las capturas de la rúbrica de Classroom y corregir
 - Estados hover/active y foco visible en CSS y Sass; la acción de añadir al carrito utiliza un botón semántico y conserva el almacenamiento y la navegación. Se identificaron manejadores por nombre en las interacciones principales.
 
 Comprobaciones locales con Nu HTML Checker 26.12.22: cero errores y advertencias en los cinco HTML y los seis CSS. Verificación de sintaxis de JavaScript con Node, atributos, rutas de recursos, pesos y dimensiones de imágenes; pruebas simuladas de la lógica del carrusel, galería, cantidades y almacenamiento/navegación del carrito. No se ha realizado una prueba visual completa ni una nueva medición de Lighthouse de esta versión: quedan pendientes la comprobación en navegador, dispositivos físicos y navegadores exigidos por CEI, y la confirmación del profesor de las partes asistidas por IA.
+
+## Comprobación final de la rúbrica (30/12/2026)
+
+Revisión asistida por ChatGPT a partir de la rúbrica de Classroom y de la versión publicada en el commit `ca6ab07`. Solicitud: auditar los requisitos pendientes, conservar la identidad y maquetación y corregir los problemas detectados.
+
+- Colores centralizados en Custom Properties, incluidos los grises y fondos transparentes; medidas CSS en unidades relativas (rem, em, vw, vh y porcentajes), manteniendo los breakpoints en px. Se conservan las dimensiones a tamaño de fuente de 16 px.
+- SVG reutilizables mediante un sprite con tres símbolos originales de la cabecera. Los enlaces mantienen nombres accesibles.
+- Transiciones limitadas a propiedades concretas; se corrige la aparición de «Explorar» al pasar sobre las categorías y se respeta la preferencia de movimiento reducido. El beige usado detrás de texto blanco se oscurece para aumentar el contraste (de aproximadamente 3,73:1 a 5,40:1).
+- Manejadores de eventos identificados por nombre, ampliación de fotografías sólo cuando se solicita y acción para compartir la ficha mediante la función nativa o copia del enlace.
+
+### Pruebas sobre la copia final
+
+- Chromium: 35 comprobaciones (las cinco páginas a 320, 390, 768, 1024, 1440, 1920 y 2560 px de anchura). No se detectaron desbordamientos laterales, imágenes fallidas, errores de JavaScript o respuestas HTTP de error.
+- Pruebas interactivas: menú móvil, carrusel, newsletter simulado, filtros, favoritos, galería y ampliación, compartir (alternativa de copia), cantidades, almacenamiento y navegación al carrito, promoción GOLDEN10, cálculo del total en checkout y confirmación de pedido simulada. Sin errores de JavaScript detectados.
+- Comprobación estática: cinco títulos únicos y un H1 en cada HTML, enlaces con href y title, siete formularios con action/method, campos etiquetados, metaetiquetas Open Graph, sin anidamiento de enlaces y botones ni eventos HTML intrusivos. Sintaxis de los nueve JS comprobada con Node.
+- 50 archivos rasterizados inspeccionados: ninguno supera 2000 px por lado ni 900 KB; el mayor pesa 601.283 bytes. Los iconos de cabecera se reutilizan con SVG symbol/use.
+- Recuento orientativo de selectores en las seis hojas CSS: 342 de 360 (95 %) sin selectores ID; las medidas con unidad de longitud de las declaraciones son relativas en el código revisado. No se usa !important ni transition: all.
+
+La revisión se realizó localmente; no sustituye la evaluación oficial ni el test en dispositivos físicos o Safari. No se ha medido Lighthouse ni ejecutado de nuevo el validador Nu tras estos cambios; los resultados anteriores corresponden a otra versión. La nomenclatura CSS descriptiva existente se mantiene sin migración integral a BEM. GOLDEN conserva su alcance de prototipo: no incorpora pagos, suscripciones ni pedidos reales. La autora debe revisar el código y documentar el apoyo de IA en la memoria conforme a las indicaciones del profesor.
